@@ -1,0 +1,118 @@
+package repository
+
+import (
+	"context"
+	"os"
+	"strconv"
+	"testing"
+
+	"github.com/bushubdegefu/blue-bundle/blue-oms/models"
+	"github.com/bushubdegefu/blue-bundle/cache"
+	"github.com/bushubdegefu/blue-bundle/configs"
+	"github.com/bushubdegefu/blue-bundle/database"
+	"github.com/bushubdegefu/blue-bundle/logs"
+)
+
+func setupOrderToRefundTestRepo(t *testing.T) (*BlueOmsRepository, func()) {
+	os.Setenv("BLUE_OMS_DB_TYPE", "sqlite")
+	os.Setenv("BLUE_OMS_SQLLITE_URI", ":memory:")
+
+	cfg, _ := configs.NewEnvConfig()
+	logger := logs.NewZapLogger()
+
+	bundle, err := database.ReturnSession("blue_oms", cfg, logger)
+	if err != nil {
+		t.Fatalf("failed to connect to test db: %v", err)
+	}
+
+	if err := bundle.Gorm.AutoMigrate(&models.Order{}, &models.Refund{}); err != nil {
+		t.Fatalf("failed to migrate schema: %v", err)
+	}
+
+	cacheSvc, _ := cache.NewCacheService(cfg)
+	repo := InitRepository(bundle, cacheSvc, cfg)
+
+	cleanup := func() {
+		os.Unsetenv("BLUE_OMS_DB_TYPE")
+		os.Unsetenv("BLUE_OMS_SQLLITE_URI")
+	}
+
+	return repo, cleanup
+}
+
+func TestBlueOmsRepository_OrderToRefund_Relationship(t *testing.T) {
+	repo, cleanup := setupOrderToRefundTestRepo(t)
+	defer cleanup()
+
+	ctx := context.Background()
+
+	// 1️⃣ Create Parent
+	parentPost := &models.OrderPost{
+		OrderNumber:       sPtr("24P31Ogb"),
+		CustomerID:        nil, // fallback
+		Status:            sPtr("zpAUF1BC"),
+		PaymentStatus:     sPtr("xmk3grze"),
+		FulfillmentStatus: sPtr("fuSlfnuu"),
+		Currency:          sPtr("doPdl6pA"),
+		SubtotalAmount:    float64Ptr(667.9025790793339),
+		TaxAmount:         float64Ptr(285.00398729972903),
+		ShippingAmount:    float64Ptr(358.2795622443996),
+		DiscountAmount:    float64Ptr(782.7387864717276),
+		TotalAmount:       float64Ptr(456.9643720581366),
+	}
+	parentObj := &models.Order{}
+	if err := repo.CreateOrder(ctx, parentPost, nil, parentObj); err != nil {
+		t.Fatalf("failed to create parent Order: %v", err)
+	}
+
+	// 2️⃣ Create Field / Child
+	fieldPost := &models.RefundPost{
+		OrderID:   nil,
+		PaymentID: nil,
+		Amount:    float64Ptr(344.24363479067915),
+		Reason:    sPtr("5qpUToEE"),
+		Status:    sPtr("mmyiGVpM"),
+	}
+	fieldObj := &models.Refund{}
+	if err := repo.CreateRefund(ctx, fieldPost, nil, fieldObj); err != nil {
+		t.Fatalf("failed to create field Refund: %v", err)
+	}
+
+	pIDStr := strconv.Itoa(int(parentObj.ID))
+	fIDStr := strconv.Itoa(int(fieldObj.ID))
+
+	// 3️⃣ Add Relationship
+	t.Run("AddRelationship", func(t *testing.T) {
+		if err := repo.AddOrderToRefund(ctx, pIDStr, fIDStr, nil); err != nil {
+			t.Fatalf("failed to add relationship: %v", err)
+		}
+	})
+
+	// 4️⃣ Get Relationship
+	t.Run("GetRelationships", func(t *testing.T) {
+		var results []models.RefundGet
+		pagination := models.Pagination{Page: 1, Size: 10}
+		total, err := repo.GetOrderRefunds(ctx, pIDStr, pagination, &results)
+		if err != nil {
+			t.Fatalf("failed to get relationships: %v", err)
+		}
+		if total == 0 {
+			t.Errorf("expected >=1 relationship, got %d", total)
+		}
+	})
+
+	// 5️⃣ Get Missing
+	t.Run("GetMissingRelationships", func(t *testing.T) {
+		var missing []models.RefundGet
+		if err := repo.GetAllRefundsorderDoesNotHave(ctx, pIDStr, &missing); err != nil {
+			t.Fatalf("failed to get missing relationships: %v", err)
+		}
+	})
+
+	// 6️⃣ Remove Relationship
+	t.Run("RemoveRelationship", func(t *testing.T) {
+		if err := repo.RemoveOrderFromRefund(ctx, pIDStr, fIDStr, nil); err != nil {
+			t.Fatalf("failed to remove relationship: %v", err)
+		}
+	})
+}

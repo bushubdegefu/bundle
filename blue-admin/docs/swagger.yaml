@@ -1,0 +1,3213 @@
+basePath: /api/v1
+definitions:
+  common.ResponseHTTP-any:
+    properties:
+      data: {}
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponseHTTP-models_AppGet:
+    properties:
+      data:
+        $ref: '#/definitions/models.AppGet'
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponseHTTP-models_AppPost:
+    properties:
+      data:
+        $ref: '#/definitions/models.AppPost'
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponseHTTP-models_GroupGet:
+    properties:
+      data:
+        $ref: '#/definitions/models.GroupGet'
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponseHTTP-models_GroupPost:
+    properties:
+      data:
+        $ref: '#/definitions/models.GroupPost'
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponseHTTP-models_JwtSaltGet:
+    properties:
+      data:
+        $ref: '#/definitions/models.JwtSaltGet'
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponseHTTP-models_JwtSaltPost:
+    properties:
+      data:
+        $ref: '#/definitions/models.JwtSaltPost'
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponseHTTP-models_ResourceGet:
+    properties:
+      data:
+        $ref: '#/definitions/models.ResourceGet'
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponseHTTP-models_ResourcePost:
+    properties:
+      data:
+        $ref: '#/definitions/models.ResourcePost'
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponseHTTP-models_ScopeGet:
+    properties:
+      data:
+        $ref: '#/definitions/models.ScopeGet'
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponseHTTP-models_ScopePost:
+    properties:
+      data:
+        $ref: '#/definitions/models.ScopePost'
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponseHTTP-models_UserGet:
+    properties:
+      data:
+        $ref: '#/definitions/models.UserGet'
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponseHTTP-models_UserPost:
+    properties:
+      data:
+        $ref: '#/definitions/models.UserPost'
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponsePagination-any:
+    properties:
+      data: {}
+      details:
+        type: string
+      page:
+        type: integer
+      pages:
+        type: integer
+      size:
+        type: integer
+      success:
+        type: boolean
+      total:
+        type: integer
+    type: object
+  common.ResponsePagination-array_models_AppGet:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/models.AppGet'
+        type: array
+      details:
+        type: string
+      page:
+        type: integer
+      pages:
+        type: integer
+      size:
+        type: integer
+      success:
+        type: boolean
+      total:
+        type: integer
+    type: object
+  common.ResponsePagination-array_models_GroupGet:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/models.GroupGet'
+        type: array
+      details:
+        type: string
+      page:
+        type: integer
+      pages:
+        type: integer
+      size:
+        type: integer
+      success:
+        type: boolean
+      total:
+        type: integer
+    type: object
+  common.ResponsePagination-array_models_JwtSaltGet:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/models.JwtSaltGet'
+        type: array
+      details:
+        type: string
+      page:
+        type: integer
+      pages:
+        type: integer
+      size:
+        type: integer
+      success:
+        type: boolean
+      total:
+        type: integer
+    type: object
+  common.ResponsePagination-array_models_ResourceGet:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/models.ResourceGet'
+        type: array
+      details:
+        type: string
+      page:
+        type: integer
+      pages:
+        type: integer
+      size:
+        type: integer
+      success:
+        type: boolean
+      total:
+        type: integer
+    type: object
+  common.ResponsePagination-array_models_ScopeGet:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/models.ScopeGet'
+        type: array
+      details:
+        type: string
+      page:
+        type: integer
+      pages:
+        type: integer
+      size:
+        type: integer
+      success:
+        type: boolean
+      total:
+        type: integer
+    type: object
+  common.ResponsePagination-array_models_UserGet:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/models.UserGet'
+        type: array
+      details:
+        type: string
+      page:
+        type: integer
+      pages:
+        type: integer
+      size:
+        type: integer
+      success:
+        type: boolean
+      total:
+        type: integer
+    type: object
+  controllers.LoginPost:
+    properties:
+      email:
+        maxLength: 32
+        minLength: 6
+        type: string
+      grant_type:
+        example: authorization_code,refresh_token,token_decode
+        type: string
+      password:
+        type: string
+      token:
+        type: string
+    required:
+    - grant_type
+    type: object
+  controllers.TokenResponse:
+    properties:
+      access_token:
+        type: string
+      refresh_token:
+        type: string
+      token_type:
+        type: string
+    type: object
+  models.AppGet:
+    description: AppGet type information
+    properties:
+      active:
+        type: boolean
+      createdAt:
+        type: string
+      description:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      redirect_on:
+        type: boolean
+      redirect_url:
+        type: string
+      swagger_url:
+        type: string
+      updatedAt:
+        type: string
+      uuid:
+        type: string
+    type: object
+  models.AppPatch:
+    description: AppPatch type information
+    properties:
+      active:
+        type: boolean
+      description:
+        type: string
+      name:
+        type: string
+      redirect_on:
+        type: boolean
+      redirect_url:
+        type: string
+      swagger_url:
+        type: string
+    type: object
+  models.AppPost:
+    description: AppPost type information
+    properties:
+      active:
+        type: boolean
+      description:
+        type: string
+      name:
+        type: string
+      redirect_on:
+        type: boolean
+      redirect_url:
+        type: string
+      swagger_url:
+        type: string
+    type: object
+  models.GroupGet:
+    description: GroupGet type information
+    properties:
+      active:
+        type: boolean
+      app_id:
+        type: number
+      createdAt:
+        type: string
+      description:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      updatedAt:
+        type: string
+    type: object
+  models.GroupPatch:
+    description: GroupPatch type information
+    properties:
+      active:
+        type: boolean
+      description:
+        type: string
+      name:
+        type: string
+    type: object
+  models.GroupPost:
+    description: GroupPost type information
+    properties:
+      active:
+        type: boolean
+      description:
+        type: string
+      name:
+        type: string
+    type: object
+  models.JwtSaltGet:
+    description: JwtSaltGet type information
+    properties:
+      createdAt:
+        type: string
+      id:
+        type: integer
+      salt_a:
+        type: string
+      salt_b:
+        type: string
+      updatedAt:
+        type: string
+    type: object
+  models.JwtSaltPatch:
+    description: JwtSaltPatch type information
+    properties:
+      salt_a:
+        type: string
+      salt_b:
+        type: string
+    type: object
+  models.JwtSaltPost:
+    description: JwtSaltPost type information
+    properties:
+      salt_a:
+        type: string
+      salt_b:
+        type: string
+    type: object
+  models.ResourceGet:
+    description: ResourceGet type information
+    properties:
+      createdAt:
+        type: string
+      description:
+        type: string
+      id:
+        type: integer
+      method:
+        type: string
+      name:
+        type: string
+      route_path:
+        type: string
+      scope_id:
+        type: number
+      updatedAt:
+        type: string
+    type: object
+  models.ResourcePatch:
+    description: ResourcePatch type information
+    properties:
+      description:
+        type: string
+      method:
+        type: string
+      name:
+        type: string
+      route_path:
+        type: string
+    type: object
+  models.ResourcePost:
+    description: ResourcePost type information
+    properties:
+      description:
+        type: string
+      method:
+        type: string
+      name:
+        type: string
+      route_path:
+        type: string
+    type: object
+  models.ScopeGet:
+    description: ScopeGet type information
+    properties:
+      active:
+        type: boolean
+      createdAt:
+        type: string
+      description:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      updatedAt:
+        type: string
+    type: object
+  models.ScopePatch:
+    description: ScopePatch type information
+    properties:
+      active:
+        type: boolean
+      description:
+        type: string
+      name:
+        type: string
+    type: object
+  models.ScopePost:
+    description: ScopePost type information
+    properties:
+      active:
+        type: boolean
+      description:
+        type: string
+      name:
+        type: string
+    type: object
+  models.UserGet:
+    description: UserGet type information
+    properties:
+      createdAt:
+        type: string
+      date_registered:
+        type: string
+      disabled:
+        type: boolean
+      email:
+        type: string
+      first_name:
+        type: string
+      id:
+        type: integer
+      last_login:
+        type: string
+      last_name:
+        type: string
+      middle_name:
+        type: string
+      password:
+        type: string
+      updatedAt:
+        type: string
+      username:
+        type: string
+      uuid:
+        type: string
+    type: object
+  models.UserPatch:
+    description: UserPatch type information
+    properties:
+      date_registered:
+        type: string
+      disabled:
+        type: boolean
+      email:
+        type: string
+      first_name:
+        type: string
+      last_name:
+        type: string
+      middle_name:
+        type: string
+      password:
+        type: string
+      username:
+        type: string
+    type: object
+  models.UserPost:
+    description: UserPost type information
+    properties:
+      date_registered:
+        type: string
+      disabled:
+        type: boolean
+      email:
+        type: string
+      first_name:
+        type: string
+      last_name:
+        type: string
+      middle_name:
+        type: string
+      password:
+        type: string
+      username:
+        type: string
+    type: object
+info:
+  contact: {}
+  description: This is blue-admin API OPENAPI Documentation.
+  termsOfService: http://swagger.io/terms/
+  title: Swagger blue-admin API
+  version: "0.1"
+paths:
+  /blue_admin/app:
+    get:
+      consumes:
+      - application/json
+      description: Get Apps
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: Search by name optional field string
+        in: query
+        name: name
+        type: string
+      - description: Search by description optional field string
+        in: query
+        name: description
+        type: string
+      - description: Search by active optional field string
+        in: query
+        name: active
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-array_models_AppGet'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.AppGet'
+                  type: array
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      - Refresh: []
+      summary: Get Apps
+      tags:
+      - Apps
+    post:
+      consumes:
+      - application/json
+      description: Add App
+      parameters:
+      - description: Add App
+        in: body
+        name: app
+        required: true
+        schema:
+          $ref: '#/definitions/models.AppPost'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_AppPost'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.AppPost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add a new App
+      tags:
+      - Apps
+  /blue_admin/app/{app_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Remove app by ID
+      parameters:
+      - description: App ID
+        in: path
+        name: app_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "503":
+          description: Service Unavailable
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Remove App by ID
+      tags:
+      - Apps
+    get:
+      consumes:
+      - application/json
+      description: Get app by ID
+      parameters:
+      - description: App ID
+        in: path
+        name: app_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_AppGet'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.AppGet'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get App by ID
+      tags:
+      - Apps
+    patch:
+      consumes:
+      - application/json
+      description: Patch App
+      parameters:
+      - description: Patch App
+        in: body
+        name: app
+        required: true
+        schema:
+          $ref: '#/definitions/models.AppPatch'
+      - description: App ID
+        in: path
+        name: app_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_AppGet'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.AppPatch'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Patch App
+      tags:
+      - Apps
+  /blue_admin/appgroup/{app_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Group App
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: App ID
+        in: path
+        name: app_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.GroupGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get App to Group
+      tags:
+      - AppGroups
+  /blue_admin/appgroup/{group_id}/{app_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete Group App
+      parameters:
+      - description: Group ID
+        in: path
+        name: group_id
+        required: true
+        type: string
+      - description: App ID
+        in: path
+        name: app_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.AppPost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Delete Group
+      tags:
+      - AppGroups
+    post:
+      consumes:
+      - application/json
+      description: Add Group App
+      parameters:
+      - description: Group ID
+        in: path
+        name: group_id
+        required: true
+        type: string
+      - description: App ID
+        in: path
+        name: app_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add App to Group
+      tags:
+      - AppGroups
+  /blue_admin/group:
+    get:
+      consumes:
+      - application/json
+      description: Get Groups
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: Search by name optional field string
+        in: query
+        name: name
+        type: string
+      - description: Search by description optional field string
+        in: query
+        name: description
+        type: string
+      - description: Search by active optional field string
+        in: query
+        name: active
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-array_models_GroupGet'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.GroupGet'
+                  type: array
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      - Refresh: []
+      summary: Get Groups
+      tags:
+      - Groups
+    post:
+      consumes:
+      - application/json
+      description: Add Group
+      parameters:
+      - description: Add Group
+        in: body
+        name: group
+        required: true
+        schema:
+          $ref: '#/definitions/models.GroupPost'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_GroupPost'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.GroupPost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add a new Group
+      tags:
+      - Groups
+  /blue_admin/group/{group_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Remove group by ID
+      parameters:
+      - description: Group ID
+        in: path
+        name: group_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "503":
+          description: Service Unavailable
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Remove Group by ID
+      tags:
+      - Groups
+    get:
+      consumes:
+      - application/json
+      description: Get group by ID
+      parameters:
+      - description: Group ID
+        in: path
+        name: group_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_GroupGet'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.GroupGet'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Group by ID
+      tags:
+      - Groups
+    patch:
+      consumes:
+      - application/json
+      description: Patch Group
+      parameters:
+      - description: Patch Group
+        in: body
+        name: group
+        required: true
+        schema:
+          $ref: '#/definitions/models.GroupPatch'
+      - description: Group ID
+        in: path
+        name: group_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_GroupGet'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.GroupPatch'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Patch Group
+      tags:
+      - Groups
+  /blue_admin/groupcomplementapp/{app_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Group App Not Complement
+      parameters:
+      - description: App ID
+        in: path
+        name: app_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.GroupGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get App to Group Not Complement
+      tags:
+      - AppGroups
+  /blue_admin/groupcomplementscope/{scope_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Group Scope Not Complement
+      parameters:
+      - description: Scope ID
+        in: path
+        name: scope_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.GroupGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Scope to Group Not Complement
+      tags:
+      - ScopeGroups
+  /blue_admin/groupcomplementuser/{user_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Group User Not Complement
+      parameters:
+      - description: User ID
+        in: path
+        name: user_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.GroupGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get User to Group Not Complement
+      tags:
+      - UserGroups
+  /blue_admin/groupnoncomplementapp/{app_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Group App Complement
+      parameters:
+      - description: App ID
+        in: path
+        name: app_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.GroupGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get App to Group Complement
+      tags:
+      - AppGroups
+  /blue_admin/groupnoncomplementscope/{scope_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Group Scope Complement
+      parameters:
+      - description: Scope ID
+        in: path
+        name: scope_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.GroupGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Scope to Group Complement
+      tags:
+      - ScopeGroups
+  /blue_admin/groupnoncomplementuser/{user_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Group User Complement
+      parameters:
+      - description: User ID
+        in: path
+        name: user_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.GroupGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get User to Group Complement
+      tags:
+      - UserGroups
+  /blue_admin/groupscope/{group_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Scope Group
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: Group ID
+        in: path
+        name: group_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.ScopeGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Group to Scope
+      tags:
+      - GroupScopes
+  /blue_admin/groupscope/{scope_id}/{group_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete Scope Group
+      parameters:
+      - description: Scope ID
+        in: path
+        name: scope_id
+        required: true
+        type: string
+      - description: Group ID
+        in: path
+        name: group_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.GroupPost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Delete Scope
+      tags:
+      - GroupScopes
+    post:
+      consumes:
+      - application/json
+      description: Add Scope Group
+      parameters:
+      - description: Scope ID
+        in: path
+        name: scope_id
+        required: true
+        type: string
+      - description: Group ID
+        in: path
+        name: group_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add Group to Scope
+      tags:
+      - GroupScopes
+  /blue_admin/groupuser/{group_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get User Group
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: Group ID
+        in: path
+        name: group_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.UserGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Group to User
+      tags:
+      - GroupUsers
+  /blue_admin/groupuser/{user_id}/{group_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete User Group
+      parameters:
+      - description: User ID
+        in: path
+        name: user_id
+        required: true
+        type: string
+      - description: Group ID
+        in: path
+        name: group_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.GroupPost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Delete User
+      tags:
+      - GroupUsers
+    post:
+      consumes:
+      - application/json
+      description: Add User Group
+      parameters:
+      - description: User ID
+        in: path
+        name: user_id
+        required: true
+        type: string
+      - description: Group ID
+        in: path
+        name: group_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add Group to User
+      tags:
+      - GroupUsers
+  /blue_admin/jwtsalt:
+    get:
+      consumes:
+      - application/json
+      description: Get JwtSalts
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-array_models_JwtSaltGet'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.JwtSaltGet'
+                  type: array
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      - Refresh: []
+      summary: Get JwtSalts
+      tags:
+      - JwtSalts
+    post:
+      consumes:
+      - application/json
+      description: Add JwtSalt
+      parameters:
+      - description: Add JwtSalt
+        in: body
+        name: jwtsalt
+        required: true
+        schema:
+          $ref: '#/definitions/models.JwtSaltPost'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_JwtSaltPost'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.JwtSaltPost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add a new JwtSalt
+      tags:
+      - JwtSalts
+  /blue_admin/jwtsalt/{jwtsalt_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Remove jwtsalt by ID
+      parameters:
+      - description: JwtSalt ID
+        in: path
+        name: jwtsalt_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "503":
+          description: Service Unavailable
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Remove JwtSalt by ID
+      tags:
+      - JwtSalts
+    get:
+      consumes:
+      - application/json
+      description: Get jwtsalt by ID
+      parameters:
+      - description: JwtSalt ID
+        in: path
+        name: jwtsalt_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_JwtSaltGet'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.JwtSaltGet'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get JwtSalt by ID
+      tags:
+      - JwtSalts
+    patch:
+      consumes:
+      - application/json
+      description: Patch JwtSalt
+      parameters:
+      - description: Patch JwtSalt
+        in: body
+        name: jwtsalt
+        required: true
+        schema:
+          $ref: '#/definitions/models.JwtSaltPatch'
+      - description: JwtSalt ID
+        in: path
+        name: jwtsalt_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_JwtSaltGet'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.JwtSaltPatch'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Patch JwtSalt
+      tags:
+      - JwtSalts
+  /blue_admin/login:
+    post:
+      consumes:
+      - application/json
+      description: Login
+      operationId: login
+      parameters:
+      - description: Login
+        in: body
+        name: user
+        required: true
+        schema:
+          $ref: '#/definitions/controllers.LoginPost'
+      produces:
+      - application/json
+      responses:
+        "202":
+          description: Accepted
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  $ref: '#/definitions/controllers.TokenResponse'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "503":
+          description: Service Unavailable
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      summary: Auth
+      tags:
+      - Authentication
+  /blue_admin/resource:
+    get:
+      consumes:
+      - application/json
+      description: Get Resources
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: Search by name optional field string
+        in: query
+        name: name
+        type: string
+      - description: Search by description optional field string
+        in: query
+        name: description
+        type: string
+      - description: Search by method optional field string
+        in: query
+        name: method
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-array_models_ResourceGet'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.ResourceGet'
+                  type: array
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      - Refresh: []
+      summary: Get Resources
+      tags:
+      - Resources
+    post:
+      consumes:
+      - application/json
+      description: Add Resource
+      parameters:
+      - description: Add Resource
+        in: body
+        name: resource
+        required: true
+        schema:
+          $ref: '#/definitions/models.ResourcePost'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_ResourcePost'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.ResourcePost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add a new Resource
+      tags:
+      - Resources
+  /blue_admin/resource/{resource_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Remove resource by ID
+      parameters:
+      - description: Resource ID
+        in: path
+        name: resource_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "503":
+          description: Service Unavailable
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Remove Resource by ID
+      tags:
+      - Resources
+    get:
+      consumes:
+      - application/json
+      description: Get resource by ID
+      parameters:
+      - description: Resource ID
+        in: path
+        name: resource_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_ResourceGet'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.ResourceGet'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Resource by ID
+      tags:
+      - Resources
+    patch:
+      consumes:
+      - application/json
+      description: Patch Resource
+      parameters:
+      - description: Patch Resource
+        in: body
+        name: resource
+        required: true
+        schema:
+          $ref: '#/definitions/models.ResourcePatch'
+      - description: Resource ID
+        in: path
+        name: resource_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_ResourceGet'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.ResourcePatch'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Patch Resource
+      tags:
+      - Resources
+  /blue_admin/resourcecomplementscope/{scope_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Resource Scope Not Complement
+      parameters:
+      - description: Scope ID
+        in: path
+        name: scope_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.ResourceGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Scope to Resource Not Complement
+      tags:
+      - ScopeResources
+  /blue_admin/resourcenoncomplementscope/{scope_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Resource Scope Complement
+      parameters:
+      - description: Scope ID
+        in: path
+        name: scope_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.ResourceGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Scope to Resource Complement
+      tags:
+      - ScopeResources
+  /blue_admin/scope:
+    get:
+      consumes:
+      - application/json
+      description: Get Scopes
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: Search by name optional field string
+        in: query
+        name: name
+        type: string
+      - description: Search by description optional field string
+        in: query
+        name: description
+        type: string
+      - description: Search by active optional field string
+        in: query
+        name: active
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-array_models_ScopeGet'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.ScopeGet'
+                  type: array
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      - Refresh: []
+      summary: Get Scopes
+      tags:
+      - Scopes
+    post:
+      consumes:
+      - application/json
+      description: Add Scope
+      parameters:
+      - description: Add Scope
+        in: body
+        name: scope
+        required: true
+        schema:
+          $ref: '#/definitions/models.ScopePost'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_ScopePost'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.ScopePost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add a new Scope
+      tags:
+      - Scopes
+  /blue_admin/scope/{scope_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Remove scope by ID
+      parameters:
+      - description: Scope ID
+        in: path
+        name: scope_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "503":
+          description: Service Unavailable
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Remove Scope by ID
+      tags:
+      - Scopes
+    get:
+      consumes:
+      - application/json
+      description: Get scope by ID
+      parameters:
+      - description: Scope ID
+        in: path
+        name: scope_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_ScopeGet'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.ScopeGet'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Scope by ID
+      tags:
+      - Scopes
+    patch:
+      consumes:
+      - application/json
+      description: Patch Scope
+      parameters:
+      - description: Patch Scope
+        in: body
+        name: scope
+        required: true
+        schema:
+          $ref: '#/definitions/models.ScopePatch'
+      - description: Scope ID
+        in: path
+        name: scope_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_ScopeGet'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.ScopePatch'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Patch Scope
+      tags:
+      - Scopes
+  /blue_admin/scopecomplementgroup/{group_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Scope Group Not Complement
+      parameters:
+      - description: Group ID
+        in: path
+        name: group_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.ScopeGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Group to Scope Not Complement
+      tags:
+      - GroupScopes
+  /blue_admin/scopecomplementuser/{user_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Scope User Not Complement
+      parameters:
+      - description: User ID
+        in: path
+        name: user_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.ScopeGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get User to Scope Not Complement
+      tags:
+      - UserScopes
+  /blue_admin/scopegroup/{group_id}/{scope_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete Group Scope
+      parameters:
+      - description: Group ID
+        in: path
+        name: group_id
+        required: true
+        type: string
+      - description: Scope ID
+        in: path
+        name: scope_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.ScopePost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Delete Group
+      tags:
+      - ScopeGroups
+    post:
+      consumes:
+      - application/json
+      description: Add Group Scope
+      parameters:
+      - description: Group ID
+        in: path
+        name: group_id
+        required: true
+        type: string
+      - description: Scope ID
+        in: path
+        name: scope_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add Scope to Group
+      tags:
+      - ScopeGroups
+  /blue_admin/scopegroup/{scope_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Group Scope
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: Scope ID
+        in: path
+        name: scope_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.GroupGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Scope to Group
+      tags:
+      - ScopeGroups
+  /blue_admin/scopenoncomplementgroup/{group_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Scope Group Complement
+      parameters:
+      - description: Group ID
+        in: path
+        name: group_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.ScopeGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Group to Scope Complement
+      tags:
+      - GroupScopes
+  /blue_admin/scopenoncomplementuser/{user_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Scope User Complement
+      parameters:
+      - description: User ID
+        in: path
+        name: user_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.ScopeGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get User to Scope Complement
+      tags:
+      - UserScopes
+  /blue_admin/scoperesource/{resource_id}/{scope_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete Resource Scope
+      parameters:
+      - description: Resource ID
+        in: path
+        name: resource_id
+        required: true
+        type: string
+      - description: Scope ID
+        in: path
+        name: scope_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.ScopePost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Delete Resource
+      tags:
+      - ScopeResources
+    post:
+      consumes:
+      - application/json
+      description: Add Resource Scope
+      parameters:
+      - description: Resource ID
+        in: path
+        name: resource_id
+        required: true
+        type: string
+      - description: Scope ID
+        in: path
+        name: scope_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add Scope to Resource
+      tags:
+      - ScopeResources
+  /blue_admin/scoperesource/{scope_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Resource Scope
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: Scope ID
+        in: path
+        name: scope_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.ResourceGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Scope to Resource
+      tags:
+      - ScopeResources
+  /blue_admin/scopeuser/{scope_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get User Scope
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: Scope ID
+        in: path
+        name: scope_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.UserGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Scope to User
+      tags:
+      - ScopeUsers
+  /blue_admin/scopeuser/{user_id}/{scope_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete User Scope
+      parameters:
+      - description: User ID
+        in: path
+        name: user_id
+        required: true
+        type: string
+      - description: Scope ID
+        in: path
+        name: scope_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.ScopePost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Delete User
+      tags:
+      - ScopeUsers
+    post:
+      consumes:
+      - application/json
+      description: Add User Scope
+      parameters:
+      - description: User ID
+        in: path
+        name: user_id
+        required: true
+        type: string
+      - description: Scope ID
+        in: path
+        name: scope_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add Scope to User
+      tags:
+      - ScopeUsers
+  /blue_admin/user:
+    get:
+      consumes:
+      - application/json
+      description: Get Users
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: Search by username optional field string
+        in: query
+        name: username
+        type: string
+      - description: Search by email optional field string
+        in: query
+        name: email
+        type: string
+      - description: Search by first_name optional field string
+        in: query
+        name: first_name
+        type: string
+      - description: Search by last_name optional field string
+        in: query
+        name: last_name
+        type: string
+      - description: Search by disabled optional field string
+        in: query
+        name: disabled
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-array_models_UserGet'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.UserGet'
+                  type: array
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      - Refresh: []
+      summary: Get Users
+      tags:
+      - Users
+    post:
+      consumes:
+      - application/json
+      description: Add User
+      parameters:
+      - description: Add User
+        in: body
+        name: user
+        required: true
+        schema:
+          $ref: '#/definitions/models.UserPost'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_UserPost'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.UserPost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add a new User
+      tags:
+      - Users
+  /blue_admin/user/{user_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Remove user by ID
+      parameters:
+      - description: User ID
+        in: path
+        name: user_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "503":
+          description: Service Unavailable
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Remove User by ID
+      tags:
+      - Users
+    get:
+      consumes:
+      - application/json
+      description: Get user by ID
+      parameters:
+      - description: User ID
+        in: path
+        name: user_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_UserGet'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.UserGet'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get User by ID
+      tags:
+      - Users
+    patch:
+      consumes:
+      - application/json
+      description: Patch User
+      parameters:
+      - description: Patch User
+        in: body
+        name: user
+        required: true
+        schema:
+          $ref: '#/definitions/models.UserPatch'
+      - description: User ID
+        in: path
+        name: user_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_UserGet'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.UserPatch'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Patch User
+      tags:
+      - Users
+  /blue_admin/user/details:
+    get:
+      description: Returns authenticated user details, groups, and scopes
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  additionalProperties: true
+                  type: object
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get current user details
+      tags:
+      - Authentication
+  /blue_admin/usercomplementgroup/{group_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get User Group Not Complement
+      parameters:
+      - description: Group ID
+        in: path
+        name: group_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.UserGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Group to User Not Complement
+      tags:
+      - GroupUsers
+  /blue_admin/usercomplementscope/{scope_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get User Scope Not Complement
+      parameters:
+      - description: Scope ID
+        in: path
+        name: scope_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.UserGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Scope to User Not Complement
+      tags:
+      - ScopeUsers
+  /blue_admin/usergroup/{group_id}/{user_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete Group User
+      parameters:
+      - description: Group ID
+        in: path
+        name: group_id
+        required: true
+        type: string
+      - description: User ID
+        in: path
+        name: user_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.UserPost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Delete Group
+      tags:
+      - UserGroups
+    post:
+      consumes:
+      - application/json
+      description: Add Group User
+      parameters:
+      - description: Group ID
+        in: path
+        name: group_id
+        required: true
+        type: string
+      - description: User ID
+        in: path
+        name: user_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add User to Group
+      tags:
+      - UserGroups
+  /blue_admin/usergroup/{user_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Group User
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: User ID
+        in: path
+        name: user_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.GroupGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get User to Group
+      tags:
+      - UserGroups
+  /blue_admin/usernoncomplementgroup/{group_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get User Group Complement
+      parameters:
+      - description: Group ID
+        in: path
+        name: group_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.UserGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Group to User Complement
+      tags:
+      - GroupUsers
+  /blue_admin/usernoncomplementscope/{scope_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get User Scope Complement
+      parameters:
+      - description: Scope ID
+        in: path
+        name: scope_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.UserGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Scope to User Complement
+      tags:
+      - ScopeUsers
+  /blue_admin/userscope/{scope_id}/{user_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete Scope User
+      parameters:
+      - description: Scope ID
+        in: path
+        name: scope_id
+        required: true
+        type: string
+      - description: User ID
+        in: path
+        name: user_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.UserPost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Delete Scope
+      tags:
+      - UserScopes
+    post:
+      consumes:
+      - application/json
+      description: Add Scope User
+      parameters:
+      - description: Scope ID
+        in: path
+        name: scope_id
+        required: true
+        type: string
+      - description: User ID
+        in: path
+        name: user_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add User to Scope
+      tags:
+      - UserScopes
+  /blue_admin/userscope/{user_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Scope User
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: User ID
+        in: path
+        name: user_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.ScopeGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get User to Scope
+      tags:
+      - UserScopes
+securityDefinitions:
+  ApiKeyAuth:
+    description: Description for what is this security definition being used
+    in: header
+    name: X-APP-TOKEN
+    type: apiKey
+  Refresh:
+    description: Description for what is this security definition being used
+    in: header
+    name: X-REFRESH-TOKEN
+    type: apiKey
+swagger: "2.0"

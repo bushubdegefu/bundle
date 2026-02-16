@@ -1,0 +1,3261 @@
+basePath: /api/v1
+definitions:
+  common.ResponseHTTP-any:
+    properties:
+      data: {}
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponseHTTP-models_OrderGet:
+    properties:
+      data:
+        $ref: '#/definitions/models.OrderGet'
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponseHTTP-models_OrderItemGet:
+    properties:
+      data:
+        $ref: '#/definitions/models.OrderItemGet'
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponseHTTP-models_OrderItemPost:
+    properties:
+      data:
+        $ref: '#/definitions/models.OrderItemPost'
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponseHTTP-models_OrderPost:
+    properties:
+      data:
+        $ref: '#/definitions/models.OrderPost'
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponseHTTP-models_PaymentGet:
+    properties:
+      data:
+        $ref: '#/definitions/models.PaymentGet'
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponseHTTP-models_PaymentPost:
+    properties:
+      data:
+        $ref: '#/definitions/models.PaymentPost'
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponseHTTP-models_RefundGet:
+    properties:
+      data:
+        $ref: '#/definitions/models.RefundGet'
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponseHTTP-models_RefundPost:
+    properties:
+      data:
+        $ref: '#/definitions/models.RefundPost'
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponseHTTP-models_ShipmentGet:
+    properties:
+      data:
+        $ref: '#/definitions/models.ShipmentGet'
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponseHTTP-models_ShipmentPost:
+    properties:
+      data:
+        $ref: '#/definitions/models.ShipmentPost'
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponsePagination-any:
+    properties:
+      data: {}
+      details:
+        type: string
+      page:
+        type: integer
+      pages:
+        type: integer
+      size:
+        type: integer
+      success:
+        type: boolean
+      total:
+        type: integer
+    type: object
+  common.ResponsePagination-array_models_OrderGet:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/models.OrderGet'
+        type: array
+      details:
+        type: string
+      page:
+        type: integer
+      pages:
+        type: integer
+      size:
+        type: integer
+      success:
+        type: boolean
+      total:
+        type: integer
+    type: object
+  common.ResponsePagination-array_models_OrderItemGet:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/models.OrderItemGet'
+        type: array
+      details:
+        type: string
+      page:
+        type: integer
+      pages:
+        type: integer
+      size:
+        type: integer
+      success:
+        type: boolean
+      total:
+        type: integer
+    type: object
+  common.ResponsePagination-array_models_PaymentGet:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/models.PaymentGet'
+        type: array
+      details:
+        type: string
+      page:
+        type: integer
+      pages:
+        type: integer
+      size:
+        type: integer
+      success:
+        type: boolean
+      total:
+        type: integer
+    type: object
+  common.ResponsePagination-array_models_RefundGet:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/models.RefundGet'
+        type: array
+      details:
+        type: string
+      page:
+        type: integer
+      pages:
+        type: integer
+      size:
+        type: integer
+      success:
+        type: boolean
+      total:
+        type: integer
+    type: object
+  common.ResponsePagination-array_models_ShipmentGet:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/models.ShipmentGet'
+        type: array
+      details:
+        type: string
+      page:
+        type: integer
+      pages:
+        type: integer
+      size:
+        type: integer
+      success:
+        type: boolean
+      total:
+        type: integer
+    type: object
+  models.OrderGet:
+    description: OrderGet type information
+    properties:
+      createdAt:
+        type: string
+      currency:
+        type: string
+      customer_id:
+        type: integer
+      discount_amount:
+        type: number
+      fulfillment_status:
+        type: string
+      id:
+        type: integer
+      order_number:
+        type: string
+      payment_status:
+        type: string
+      shipping_amount:
+        type: number
+      status:
+        type: string
+      subtotal_amount:
+        type: number
+      tax_amount:
+        type: number
+      total_amount:
+        type: number
+      updatedAt:
+        type: string
+    type: object
+  models.OrderItemGet:
+    description: OrderItemGet type information
+    properties:
+      createdAt:
+        type: string
+      discount_amount:
+        type: number
+      id:
+        type: integer
+      name_snapshot:
+        type: string
+      order_id:
+        type: integer
+      product_id:
+        type: integer
+      quantity:
+        type: integer
+      sku:
+        type: string
+      tax_amount:
+        type: number
+      total_amount:
+        type: number
+      unit_price:
+        type: number
+      updatedAt:
+        type: string
+    type: object
+  models.OrderItemPatch:
+    description: OrderItemPatch type information
+    properties:
+      discount_amount:
+        type: number
+      name_snapshot:
+        type: string
+      order_id:
+        type: integer
+      product_id:
+        type: integer
+      quantity:
+        type: integer
+      sku:
+        type: string
+      tax_amount:
+        type: number
+      total_amount:
+        type: number
+      unit_price:
+        type: number
+    type: object
+  models.OrderItemPost:
+    description: OrderItemPost type information
+    properties:
+      discount_amount:
+        type: number
+      name_snapshot:
+        type: string
+      order_id:
+        type: integer
+      product_id:
+        type: integer
+      quantity:
+        type: integer
+      sku:
+        type: string
+      tax_amount:
+        type: number
+      total_amount:
+        type: number
+      unit_price:
+        type: number
+    type: object
+  models.OrderPatch:
+    description: OrderPatch type information
+    properties:
+      currency:
+        type: string
+      discount_amount:
+        type: number
+      fulfillment_status:
+        type: string
+      payment_status:
+        type: string
+      shipping_amount:
+        type: number
+      status:
+        type: string
+      subtotal_amount:
+        type: number
+      tax_amount:
+        type: number
+      total_amount:
+        type: number
+    type: object
+  models.OrderPost:
+    description: OrderPost type information
+    properties:
+      currency:
+        type: string
+      customer_id:
+        type: integer
+      discount_amount:
+        type: number
+      fulfillment_status:
+        type: string
+      order_number:
+        type: string
+      payment_status:
+        type: string
+      shipping_amount:
+        type: number
+      status:
+        type: string
+      subtotal_amount:
+        type: number
+      tax_amount:
+        type: number
+      total_amount:
+        type: number
+    type: object
+  models.PaymentGet:
+    description: PaymentGet type information
+    properties:
+      amount:
+        type: number
+      createdAt:
+        type: string
+      id:
+        type: integer
+      order_id:
+        type: integer
+      provider:
+        type: string
+      provider_payment_id:
+        type: string
+      status:
+        type: string
+      updatedAt:
+        type: string
+    type: object
+  models.PaymentPatch:
+    description: PaymentPatch type information
+    properties:
+      amount:
+        type: number
+      provider:
+        type: string
+      status:
+        type: string
+    type: object
+  models.PaymentPost:
+    description: PaymentPost type information
+    properties:
+      amount:
+        type: number
+      order_id:
+        type: integer
+      provider:
+        type: string
+      provider_payment_id:
+        type: string
+      status:
+        type: string
+    type: object
+  models.RefundGet:
+    description: RefundGet type information
+    properties:
+      amount:
+        type: number
+      createdAt:
+        type: string
+      id:
+        type: integer
+      order_id:
+        type: integer
+      payment_id:
+        type: integer
+      reason:
+        type: string
+      status:
+        type: string
+      updatedAt:
+        type: string
+    type: object
+  models.RefundPatch:
+    description: RefundPatch type information
+    properties:
+      amount:
+        type: number
+      payment_id:
+        type: integer
+      reason:
+        type: string
+      status:
+        type: string
+    type: object
+  models.RefundPost:
+    description: RefundPost type information
+    properties:
+      amount:
+        type: number
+      order_id:
+        type: integer
+      payment_id:
+        type: integer
+      reason:
+        type: string
+      status:
+        type: string
+    type: object
+  models.ShipmentGet:
+    description: ShipmentGet type information
+    properties:
+      carrier:
+        type: string
+      createdAt:
+        type: string
+      id:
+        type: integer
+      order_id:
+        type: integer
+      status:
+        type: string
+      tracking_number:
+        type: string
+      updatedAt:
+        type: string
+      warehouse_id:
+        type: integer
+    type: object
+  models.ShipmentPatch:
+    description: ShipmentPatch type information
+    properties:
+      carrier:
+        type: string
+      status:
+        type: string
+    type: object
+  models.ShipmentPost:
+    description: ShipmentPost type information
+    properties:
+      carrier:
+        type: string
+      order_id:
+        type: integer
+      status:
+        type: string
+      tracking_number:
+        type: string
+      warehouse_id:
+        type: integer
+    type: object
+info:
+  contact: {}
+  description: This is blue-oms API OPENAPI Documentation.
+  termsOfService: http://swagger.io/terms/
+  title: Swagger blue-oms API
+  version: "0.1"
+paths:
+  /blue_oms/order:
+    get:
+      consumes:
+      - application/json
+      description: Get Orders
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: Search by order_number optional field string
+        in: query
+        name: order_number
+        type: string
+      - description: Search by status optional field string
+        in: query
+        name: status
+        type: string
+      - description: Search by payment_status optional field string
+        in: query
+        name: payment_status
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-array_models_OrderGet'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.OrderGet'
+                  type: array
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      - Refresh: []
+      summary: Get Orders
+      tags:
+      - Orders
+    post:
+      consumes:
+      - application/json
+      description: Add Order
+      parameters:
+      - description: Add Order
+        in: body
+        name: order
+        required: true
+        schema:
+          $ref: '#/definitions/models.OrderPost'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_OrderPost'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.OrderPost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add a new Order
+      tags:
+      - Orders
+  /blue_oms/order/{order_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Remove order by ID
+      parameters:
+      - description: Order ID
+        in: path
+        name: order_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "503":
+          description: Service Unavailable
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Remove Order by ID
+      tags:
+      - Orders
+    get:
+      consumes:
+      - application/json
+      description: Get order by ID
+      parameters:
+      - description: Order ID
+        in: path
+        name: order_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_OrderGet'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.OrderGet'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Order by ID
+      tags:
+      - Orders
+    patch:
+      consumes:
+      - application/json
+      description: Patch Order
+      parameters:
+      - description: Patch Order
+        in: body
+        name: order
+        required: true
+        schema:
+          $ref: '#/definitions/models.OrderPatch'
+      - description: Order ID
+        in: path
+        name: order_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_OrderGet'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.OrderPatch'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Patch Order
+      tags:
+      - Orders
+  /blue_oms/ordercomplementorderitem/{orderitem_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Order OrderItem Not Complement
+      parameters:
+      - description: OrderItem ID
+        in: path
+        name: orderitem_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.OrderGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get OrderItem to Order Not Complement
+      tags:
+      - OrderItemOrders
+  /blue_oms/ordercomplementpayment/{payment_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Order Payment Not Complement
+      parameters:
+      - description: Payment ID
+        in: path
+        name: payment_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.OrderGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Payment to Order Not Complement
+      tags:
+      - PaymentOrders
+  /blue_oms/ordercomplementrefund/{refund_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Order Refund Not Complement
+      parameters:
+      - description: Refund ID
+        in: path
+        name: refund_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.OrderGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Refund to Order Not Complement
+      tags:
+      - RefundOrders
+  /blue_oms/ordercomplementshipment/{shipment_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Order Shipment Not Complement
+      parameters:
+      - description: Shipment ID
+        in: path
+        name: shipment_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.OrderGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Shipment to Order Not Complement
+      tags:
+      - ShipmentOrders
+  /blue_oms/orderitem:
+    get:
+      consumes:
+      - application/json
+      description: Get OrderItems
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: Search by order_id optional field string
+        in: query
+        name: order_id
+        type: string
+      - description: Search by product_id optional field string
+        in: query
+        name: product_id
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-array_models_OrderItemGet'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.OrderItemGet'
+                  type: array
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      - Refresh: []
+      summary: Get OrderItems
+      tags:
+      - OrderItems
+    post:
+      consumes:
+      - application/json
+      description: Add OrderItem
+      parameters:
+      - description: Add OrderItem
+        in: body
+        name: orderitem
+        required: true
+        schema:
+          $ref: '#/definitions/models.OrderItemPost'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_OrderItemPost'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.OrderItemPost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add a new OrderItem
+      tags:
+      - OrderItems
+  /blue_oms/orderitem/{orderitem_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Remove orderitem by ID
+      parameters:
+      - description: OrderItem ID
+        in: path
+        name: orderitem_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "503":
+          description: Service Unavailable
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Remove OrderItem by ID
+      tags:
+      - OrderItems
+    get:
+      consumes:
+      - application/json
+      description: Get orderitem by ID
+      parameters:
+      - description: OrderItem ID
+        in: path
+        name: orderitem_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_OrderItemGet'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.OrderItemGet'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get OrderItem by ID
+      tags:
+      - OrderItems
+    patch:
+      consumes:
+      - application/json
+      description: Patch OrderItem
+      parameters:
+      - description: Patch OrderItem
+        in: body
+        name: orderitem
+        required: true
+        schema:
+          $ref: '#/definitions/models.OrderItemPatch'
+      - description: OrderItem ID
+        in: path
+        name: orderitem_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_OrderItemGet'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.OrderItemPatch'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Patch OrderItem
+      tags:
+      - OrderItems
+  /blue_oms/orderitemcomplementorder/{order_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get OrderItem Order Not Complement
+      parameters:
+      - description: Order ID
+        in: path
+        name: order_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.OrderItemGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Order to OrderItem Not Complement
+      tags:
+      - OrderOrderItems
+  /blue_oms/orderitemnoncomplementorder/{order_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get OrderItem Order Complement
+      parameters:
+      - description: Order ID
+        in: path
+        name: order_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.OrderItemGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Order to OrderItem Complement
+      tags:
+      - OrderOrderItems
+  /blue_oms/orderitemorder/{order_id}/{orderitem_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete Order OrderItem
+      parameters:
+      - description: Order ID
+        in: path
+        name: order_id
+        required: true
+        type: string
+      - description: OrderItem ID
+        in: path
+        name: orderitem_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.OrderItemPost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Delete Order
+      tags:
+      - OrderItemOrders
+    post:
+      consumes:
+      - application/json
+      description: Add Order OrderItem
+      parameters:
+      - description: Order ID
+        in: path
+        name: order_id
+        required: true
+        type: string
+      - description: OrderItem ID
+        in: path
+        name: orderitem_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add OrderItem to Order
+      tags:
+      - OrderItemOrders
+  /blue_oms/orderitemorder/{orderitem_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Order OrderItem
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: OrderItem ID
+        in: path
+        name: orderitem_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.OrderGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get OrderItem to Order
+      tags:
+      - OrderItemOrders
+  /blue_oms/ordernoncomplementorderitem/{orderitem_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Order OrderItem Complement
+      parameters:
+      - description: OrderItem ID
+        in: path
+        name: orderitem_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.OrderGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get OrderItem to Order Complement
+      tags:
+      - OrderItemOrders
+  /blue_oms/ordernoncomplementpayment/{payment_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Order Payment Complement
+      parameters:
+      - description: Payment ID
+        in: path
+        name: payment_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.OrderGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Payment to Order Complement
+      tags:
+      - PaymentOrders
+  /blue_oms/ordernoncomplementrefund/{refund_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Order Refund Complement
+      parameters:
+      - description: Refund ID
+        in: path
+        name: refund_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.OrderGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Refund to Order Complement
+      tags:
+      - RefundOrders
+  /blue_oms/ordernoncomplementshipment/{shipment_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Order Shipment Complement
+      parameters:
+      - description: Shipment ID
+        in: path
+        name: shipment_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.OrderGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Shipment to Order Complement
+      tags:
+      - ShipmentOrders
+  /blue_oms/orderorderitem/{order_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get OrderItem Order
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: Order ID
+        in: path
+        name: order_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.OrderItemGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Order to OrderItem
+      tags:
+      - OrderOrderItems
+  /blue_oms/orderorderitem/{orderitem_id}/{order_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete OrderItem Order
+      parameters:
+      - description: OrderItem ID
+        in: path
+        name: orderitem_id
+        required: true
+        type: string
+      - description: Order ID
+        in: path
+        name: order_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.OrderPost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Delete OrderItem
+      tags:
+      - OrderOrderItems
+    post:
+      consumes:
+      - application/json
+      description: Add OrderItem Order
+      parameters:
+      - description: OrderItem ID
+        in: path
+        name: orderitem_id
+        required: true
+        type: string
+      - description: Order ID
+        in: path
+        name: order_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add Order to OrderItem
+      tags:
+      - OrderOrderItems
+  /blue_oms/orderpayment/{order_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Payment Order
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: Order ID
+        in: path
+        name: order_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.PaymentGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Order to Payment
+      tags:
+      - OrderPayments
+  /blue_oms/orderpayment/{payment_id}/{order_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete Payment Order
+      parameters:
+      - description: Payment ID
+        in: path
+        name: payment_id
+        required: true
+        type: string
+      - description: Order ID
+        in: path
+        name: order_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.OrderPost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Delete Payment
+      tags:
+      - OrderPayments
+    post:
+      consumes:
+      - application/json
+      description: Add Payment Order
+      parameters:
+      - description: Payment ID
+        in: path
+        name: payment_id
+        required: true
+        type: string
+      - description: Order ID
+        in: path
+        name: order_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add Order to Payment
+      tags:
+      - OrderPayments
+  /blue_oms/orderrefund/{order_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Refund Order
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: Order ID
+        in: path
+        name: order_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.RefundGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Order to Refund
+      tags:
+      - OrderRefunds
+  /blue_oms/orderrefund/{refund_id}/{order_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete Refund Order
+      parameters:
+      - description: Refund ID
+        in: path
+        name: refund_id
+        required: true
+        type: string
+      - description: Order ID
+        in: path
+        name: order_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.OrderPost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Delete Refund
+      tags:
+      - OrderRefunds
+    post:
+      consumes:
+      - application/json
+      description: Add Refund Order
+      parameters:
+      - description: Refund ID
+        in: path
+        name: refund_id
+        required: true
+        type: string
+      - description: Order ID
+        in: path
+        name: order_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add Order to Refund
+      tags:
+      - OrderRefunds
+  /blue_oms/ordershipment/{order_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Shipment Order
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: Order ID
+        in: path
+        name: order_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.ShipmentGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Order to Shipment
+      tags:
+      - OrderShipments
+  /blue_oms/ordershipment/{shipment_id}/{order_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete Shipment Order
+      parameters:
+      - description: Shipment ID
+        in: path
+        name: shipment_id
+        required: true
+        type: string
+      - description: Order ID
+        in: path
+        name: order_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.OrderPost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Delete Shipment
+      tags:
+      - OrderShipments
+    post:
+      consumes:
+      - application/json
+      description: Add Shipment Order
+      parameters:
+      - description: Shipment ID
+        in: path
+        name: shipment_id
+        required: true
+        type: string
+      - description: Order ID
+        in: path
+        name: order_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add Order to Shipment
+      tags:
+      - OrderShipments
+  /blue_oms/payment:
+    get:
+      consumes:
+      - application/json
+      description: Get Payments
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: Search by order_id optional field string
+        in: query
+        name: order_id
+        type: string
+      - description: Search by provider optional field string
+        in: query
+        name: provider
+        type: string
+      - description: Search by status optional field string
+        in: query
+        name: status
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-array_models_PaymentGet'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.PaymentGet'
+                  type: array
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      - Refresh: []
+      summary: Get Payments
+      tags:
+      - Payments
+    post:
+      consumes:
+      - application/json
+      description: Add Payment
+      parameters:
+      - description: Add Payment
+        in: body
+        name: payment
+        required: true
+        schema:
+          $ref: '#/definitions/models.PaymentPost'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_PaymentPost'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.PaymentPost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add a new Payment
+      tags:
+      - Payments
+  /blue_oms/payment/{payment_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Remove payment by ID
+      parameters:
+      - description: Payment ID
+        in: path
+        name: payment_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "503":
+          description: Service Unavailable
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Remove Payment by ID
+      tags:
+      - Payments
+    get:
+      consumes:
+      - application/json
+      description: Get payment by ID
+      parameters:
+      - description: Payment ID
+        in: path
+        name: payment_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_PaymentGet'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.PaymentGet'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Payment by ID
+      tags:
+      - Payments
+    patch:
+      consumes:
+      - application/json
+      description: Patch Payment
+      parameters:
+      - description: Patch Payment
+        in: body
+        name: payment
+        required: true
+        schema:
+          $ref: '#/definitions/models.PaymentPatch'
+      - description: Payment ID
+        in: path
+        name: payment_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_PaymentGet'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.PaymentPatch'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Patch Payment
+      tags:
+      - Payments
+  /blue_oms/paymentcomplementorder/{order_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Payment Order Not Complement
+      parameters:
+      - description: Order ID
+        in: path
+        name: order_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.PaymentGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Order to Payment Not Complement
+      tags:
+      - OrderPayments
+  /blue_oms/paymentcomplementrefund/{refund_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Payment Refund Not Complement
+      parameters:
+      - description: Refund ID
+        in: path
+        name: refund_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.PaymentGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Refund to Payment Not Complement
+      tags:
+      - RefundPayments
+  /blue_oms/paymentnoncomplementorder/{order_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Payment Order Complement
+      parameters:
+      - description: Order ID
+        in: path
+        name: order_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.PaymentGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Order to Payment Complement
+      tags:
+      - OrderPayments
+  /blue_oms/paymentnoncomplementrefund/{refund_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Payment Refund Complement
+      parameters:
+      - description: Refund ID
+        in: path
+        name: refund_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.PaymentGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Refund to Payment Complement
+      tags:
+      - RefundPayments
+  /blue_oms/paymentorder/{order_id}/{payment_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete Order Payment
+      parameters:
+      - description: Order ID
+        in: path
+        name: order_id
+        required: true
+        type: string
+      - description: Payment ID
+        in: path
+        name: payment_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.PaymentPost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Delete Order
+      tags:
+      - PaymentOrders
+    post:
+      consumes:
+      - application/json
+      description: Add Order Payment
+      parameters:
+      - description: Order ID
+        in: path
+        name: order_id
+        required: true
+        type: string
+      - description: Payment ID
+        in: path
+        name: payment_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add Payment to Order
+      tags:
+      - PaymentOrders
+  /blue_oms/paymentorder/{payment_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Order Payment
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: Payment ID
+        in: path
+        name: payment_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.OrderGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Payment to Order
+      tags:
+      - PaymentOrders
+  /blue_oms/paymentrefund/{payment_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Refund Payment
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: Payment ID
+        in: path
+        name: payment_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.RefundGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Payment to Refund
+      tags:
+      - PaymentRefunds
+  /blue_oms/paymentrefund/{refund_id}/{payment_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete Refund Payment
+      parameters:
+      - description: Refund ID
+        in: path
+        name: refund_id
+        required: true
+        type: string
+      - description: Payment ID
+        in: path
+        name: payment_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.PaymentPost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Delete Refund
+      tags:
+      - PaymentRefunds
+    post:
+      consumes:
+      - application/json
+      description: Add Refund Payment
+      parameters:
+      - description: Refund ID
+        in: path
+        name: refund_id
+        required: true
+        type: string
+      - description: Payment ID
+        in: path
+        name: payment_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add Payment to Refund
+      tags:
+      - PaymentRefunds
+  /blue_oms/refund:
+    get:
+      consumes:
+      - application/json
+      description: Get Refunds
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: Search by order_id optional field string
+        in: query
+        name: order_id
+        type: string
+      - description: Search by status optional field string
+        in: query
+        name: status
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-array_models_RefundGet'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.RefundGet'
+                  type: array
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      - Refresh: []
+      summary: Get Refunds
+      tags:
+      - Refunds
+    post:
+      consumes:
+      - application/json
+      description: Add Refund
+      parameters:
+      - description: Add Refund
+        in: body
+        name: refund
+        required: true
+        schema:
+          $ref: '#/definitions/models.RefundPost'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_RefundPost'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.RefundPost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add a new Refund
+      tags:
+      - Refunds
+  /blue_oms/refund/{refund_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Remove refund by ID
+      parameters:
+      - description: Refund ID
+        in: path
+        name: refund_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "503":
+          description: Service Unavailable
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Remove Refund by ID
+      tags:
+      - Refunds
+    get:
+      consumes:
+      - application/json
+      description: Get refund by ID
+      parameters:
+      - description: Refund ID
+        in: path
+        name: refund_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_RefundGet'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.RefundGet'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Refund by ID
+      tags:
+      - Refunds
+    patch:
+      consumes:
+      - application/json
+      description: Patch Refund
+      parameters:
+      - description: Patch Refund
+        in: body
+        name: refund
+        required: true
+        schema:
+          $ref: '#/definitions/models.RefundPatch'
+      - description: Refund ID
+        in: path
+        name: refund_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_RefundGet'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.RefundPatch'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Patch Refund
+      tags:
+      - Refunds
+  /blue_oms/refundcomplementorder/{order_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Refund Order Not Complement
+      parameters:
+      - description: Order ID
+        in: path
+        name: order_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.RefundGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Order to Refund Not Complement
+      tags:
+      - OrderRefunds
+  /blue_oms/refundcomplementpayment/{payment_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Refund Payment Not Complement
+      parameters:
+      - description: Payment ID
+        in: path
+        name: payment_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.RefundGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Payment to Refund Not Complement
+      tags:
+      - PaymentRefunds
+  /blue_oms/refundnoncomplementorder/{order_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Refund Order Complement
+      parameters:
+      - description: Order ID
+        in: path
+        name: order_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.RefundGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Order to Refund Complement
+      tags:
+      - OrderRefunds
+  /blue_oms/refundnoncomplementpayment/{payment_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Refund Payment Complement
+      parameters:
+      - description: Payment ID
+        in: path
+        name: payment_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.RefundGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Payment to Refund Complement
+      tags:
+      - PaymentRefunds
+  /blue_oms/refundorder/{order_id}/{refund_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete Order Refund
+      parameters:
+      - description: Order ID
+        in: path
+        name: order_id
+        required: true
+        type: string
+      - description: Refund ID
+        in: path
+        name: refund_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.RefundPost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Delete Order
+      tags:
+      - RefundOrders
+    post:
+      consumes:
+      - application/json
+      description: Add Order Refund
+      parameters:
+      - description: Order ID
+        in: path
+        name: order_id
+        required: true
+        type: string
+      - description: Refund ID
+        in: path
+        name: refund_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add Refund to Order
+      tags:
+      - RefundOrders
+  /blue_oms/refundorder/{refund_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Order Refund
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: Refund ID
+        in: path
+        name: refund_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.OrderGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Refund to Order
+      tags:
+      - RefundOrders
+  /blue_oms/refundpayment/{payment_id}/{refund_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete Payment Refund
+      parameters:
+      - description: Payment ID
+        in: path
+        name: payment_id
+        required: true
+        type: string
+      - description: Refund ID
+        in: path
+        name: refund_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.RefundPost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Delete Payment
+      tags:
+      - RefundPayments
+    post:
+      consumes:
+      - application/json
+      description: Add Payment Refund
+      parameters:
+      - description: Payment ID
+        in: path
+        name: payment_id
+        required: true
+        type: string
+      - description: Refund ID
+        in: path
+        name: refund_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add Refund to Payment
+      tags:
+      - RefundPayments
+  /blue_oms/refundpayment/{refund_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Payment Refund
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: Refund ID
+        in: path
+        name: refund_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.PaymentGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Refund to Payment
+      tags:
+      - RefundPayments
+  /blue_oms/shipment:
+    get:
+      consumes:
+      - application/json
+      description: Get Shipments
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: Search by order_id optional field string
+        in: query
+        name: order_id
+        type: string
+      - description: Search by tracking_number optional field string
+        in: query
+        name: tracking_number
+        type: string
+      - description: Search by status optional field string
+        in: query
+        name: status
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-array_models_ShipmentGet'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.ShipmentGet'
+                  type: array
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      - Refresh: []
+      summary: Get Shipments
+      tags:
+      - Shipments
+    post:
+      consumes:
+      - application/json
+      description: Add Shipment
+      parameters:
+      - description: Add Shipment
+        in: body
+        name: shipment
+        required: true
+        schema:
+          $ref: '#/definitions/models.ShipmentPost'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_ShipmentPost'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.ShipmentPost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add a new Shipment
+      tags:
+      - Shipments
+  /blue_oms/shipment/{shipment_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Remove shipment by ID
+      parameters:
+      - description: Shipment ID
+        in: path
+        name: shipment_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "503":
+          description: Service Unavailable
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Remove Shipment by ID
+      tags:
+      - Shipments
+    get:
+      consumes:
+      - application/json
+      description: Get shipment by ID
+      parameters:
+      - description: Shipment ID
+        in: path
+        name: shipment_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_ShipmentGet'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.ShipmentGet'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Shipment by ID
+      tags:
+      - Shipments
+    patch:
+      consumes:
+      - application/json
+      description: Patch Shipment
+      parameters:
+      - description: Patch Shipment
+        in: body
+        name: shipment
+        required: true
+        schema:
+          $ref: '#/definitions/models.ShipmentPatch'
+      - description: Shipment ID
+        in: path
+        name: shipment_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_ShipmentGet'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.ShipmentPatch'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Patch Shipment
+      tags:
+      - Shipments
+  /blue_oms/shipmentcomplementorder/{order_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Shipment Order Not Complement
+      parameters:
+      - description: Order ID
+        in: path
+        name: order_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.ShipmentGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Order to Shipment Not Complement
+      tags:
+      - OrderShipments
+  /blue_oms/shipmentnoncomplementorder/{order_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Shipment Order Complement
+      parameters:
+      - description: Order ID
+        in: path
+        name: order_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.ShipmentGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Order to Shipment Complement
+      tags:
+      - OrderShipments
+  /blue_oms/shipmentorder/{order_id}/{shipment_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete Order Shipment
+      parameters:
+      - description: Order ID
+        in: path
+        name: order_id
+        required: true
+        type: string
+      - description: Shipment ID
+        in: path
+        name: shipment_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.ShipmentPost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Delete Order
+      tags:
+      - ShipmentOrders
+    post:
+      consumes:
+      - application/json
+      description: Add Order Shipment
+      parameters:
+      - description: Order ID
+        in: path
+        name: order_id
+        required: true
+        type: string
+      - description: Shipment ID
+        in: path
+        name: shipment_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add Shipment to Order
+      tags:
+      - ShipmentOrders
+  /blue_oms/shipmentorder/{shipment_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Order Shipment
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: Shipment ID
+        in: path
+        name: shipment_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.OrderGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Shipment to Order
+      tags:
+      - ShipmentOrders
+securityDefinitions:
+  ApiKeyAuth:
+    description: Description for what is this security definition being used
+    in: header
+    name: X-APP-TOKEN
+    type: apiKey
+  Refresh:
+    description: Description for what is this security definition being used
+    in: header
+    name: X-REFRESH-TOKEN
+    type: apiKey
+swagger: "2.0"

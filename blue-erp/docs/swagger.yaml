@@ -1,0 +1,2439 @@
+basePath: /api/v1
+definitions:
+  common.ResponseHTTP-any:
+    properties:
+      data: {}
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponseHTTP-models_CustomerGet:
+    properties:
+      data:
+        $ref: '#/definitions/models.CustomerGet'
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponseHTTP-models_CustomerPost:
+    properties:
+      data:
+        $ref: '#/definitions/models.CustomerPost'
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponseHTTP-models_InvoiceGet:
+    properties:
+      data:
+        $ref: '#/definitions/models.InvoiceGet'
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponseHTTP-models_InvoiceLineGet:
+    properties:
+      data:
+        $ref: '#/definitions/models.InvoiceLineGet'
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponseHTTP-models_InvoiceLinePost:
+    properties:
+      data:
+        $ref: '#/definitions/models.InvoiceLinePost'
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponseHTTP-models_InvoicePost:
+    properties:
+      data:
+        $ref: '#/definitions/models.InvoicePost'
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponseHTTP-models_JournalEntryGet:
+    properties:
+      data:
+        $ref: '#/definitions/models.JournalEntryGet'
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponseHTTP-models_JournalEntryPost:
+    properties:
+      data:
+        $ref: '#/definitions/models.JournalEntryPost'
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponseHTTP-models_LedgerEntryGet:
+    properties:
+      data:
+        $ref: '#/definitions/models.LedgerEntryGet'
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponseHTTP-models_LedgerEntryPost:
+    properties:
+      data:
+        $ref: '#/definitions/models.LedgerEntryPost'
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponsePagination-any:
+    properties:
+      data: {}
+      details:
+        type: string
+      page:
+        type: integer
+      pages:
+        type: integer
+      size:
+        type: integer
+      success:
+        type: boolean
+      total:
+        type: integer
+    type: object
+  common.ResponsePagination-array_models_CustomerGet:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/models.CustomerGet'
+        type: array
+      details:
+        type: string
+      page:
+        type: integer
+      pages:
+        type: integer
+      size:
+        type: integer
+      success:
+        type: boolean
+      total:
+        type: integer
+    type: object
+  common.ResponsePagination-array_models_InvoiceGet:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/models.InvoiceGet'
+        type: array
+      details:
+        type: string
+      page:
+        type: integer
+      pages:
+        type: integer
+      size:
+        type: integer
+      success:
+        type: boolean
+      total:
+        type: integer
+    type: object
+  common.ResponsePagination-array_models_InvoiceLineGet:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/models.InvoiceLineGet'
+        type: array
+      details:
+        type: string
+      page:
+        type: integer
+      pages:
+        type: integer
+      size:
+        type: integer
+      success:
+        type: boolean
+      total:
+        type: integer
+    type: object
+  common.ResponsePagination-array_models_JournalEntryGet:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/models.JournalEntryGet'
+        type: array
+      details:
+        type: string
+      page:
+        type: integer
+      pages:
+        type: integer
+      size:
+        type: integer
+      success:
+        type: boolean
+      total:
+        type: integer
+    type: object
+  common.ResponsePagination-array_models_LedgerEntryGet:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/models.LedgerEntryGet'
+        type: array
+      details:
+        type: string
+      page:
+        type: integer
+      pages:
+        type: integer
+      size:
+        type: integer
+      success:
+        type: boolean
+      total:
+        type: integer
+    type: object
+  models.CustomerGet:
+    description: CustomerGet type information
+    properties:
+      createdAt:
+        type: string
+      email:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      phone:
+        type: string
+      updatedAt:
+        type: string
+      uuid:
+        type: string
+    type: object
+  models.CustomerPatch:
+    description: CustomerPatch type information
+    properties:
+      email:
+        type: string
+      name:
+        type: string
+      phone:
+        type: string
+    type: object
+  models.CustomerPost:
+    description: CustomerPost type information
+    properties:
+      email:
+        type: string
+      name:
+        type: string
+      phone:
+        type: string
+    type: object
+  models.InvoiceGet:
+    description: InvoiceGet type information
+    properties:
+      createdAt:
+        type: string
+      customer_id:
+        type: integer
+      id:
+        type: integer
+      invoice_number:
+        type: string
+      status:
+        type: string
+      total_amount:
+        type: number
+      updatedAt:
+        type: string
+    type: object
+  models.InvoiceLineGet:
+    description: InvoiceLineGet type information
+    properties:
+      createdAt:
+        type: string
+      description:
+        type: string
+      id:
+        type: integer
+      invoice_id:
+        type: integer
+      quantity:
+        type: integer
+      unit_price:
+        type: number
+      updatedAt:
+        type: string
+    type: object
+  models.InvoiceLinePatch:
+    description: InvoiceLinePatch type information
+    properties:
+      description:
+        type: string
+      invoice_id:
+        type: integer
+      quantity:
+        type: integer
+      unit_price:
+        type: number
+    type: object
+  models.InvoiceLinePost:
+    description: InvoiceLinePost type information
+    properties:
+      description:
+        type: string
+      invoice_id:
+        type: integer
+      quantity:
+        type: integer
+      unit_price:
+        type: number
+    type: object
+  models.InvoicePatch:
+    description: InvoicePatch type information
+    properties:
+      status:
+        type: string
+      total_amount:
+        type: number
+    type: object
+  models.InvoicePost:
+    description: InvoicePost type information
+    properties:
+      customer_id:
+        type: integer
+      invoice_number:
+        type: string
+      status:
+        type: string
+      total_amount:
+        type: number
+    type: object
+  models.JournalEntryGet:
+    description: JournalEntryGet type information
+    properties:
+      createdAt:
+        type: string
+      document_type:
+        type: string
+      id:
+        type: integer
+      invoice_id:
+        type: integer
+      reference_number:
+        type: string
+      status:
+        type: string
+      updatedAt:
+        type: string
+    type: object
+  models.JournalEntryPatch:
+    description: JournalEntryPatch type information
+    properties:
+      document_type:
+        type: string
+      invoice_id:
+        type: integer
+      reference_number:
+        type: string
+      status:
+        type: string
+    type: object
+  models.JournalEntryPost:
+    description: JournalEntryPost type information
+    properties:
+      document_type:
+        type: string
+      invoice_id:
+        type: integer
+      reference_number:
+        type: string
+      status:
+        type: string
+    type: object
+  models.LedgerEntryGet:
+    description: LedgerEntryGet type information
+    properties:
+      account_code:
+        type: string
+      createdAt:
+        type: string
+      credit:
+        type: number
+      debit:
+        type: number
+      id:
+        type: integer
+      journal_entry_id:
+        type: integer
+      updatedAt:
+        type: string
+    type: object
+  models.LedgerEntryPatch:
+    description: LedgerEntryPatch type information
+    properties:
+      account_code:
+        type: string
+      credit:
+        type: number
+      debit:
+        type: number
+      journal_entry_id:
+        type: integer
+    type: object
+  models.LedgerEntryPost:
+    description: LedgerEntryPost type information
+    properties:
+      account_code:
+        type: string
+      credit:
+        type: number
+      debit:
+        type: number
+      journal_entry_id:
+        type: integer
+    type: object
+info:
+  contact: {}
+  description: This is blue-erp API OPENAPI Documentation.
+  termsOfService: http://swagger.io/terms/
+  title: Swagger blue-erp API
+  version: "0.1"
+paths:
+  /blue_erp/customer:
+    get:
+      consumes:
+      - application/json
+      description: Get Customers
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: Search by name optional field string
+        in: query
+        name: name
+        type: string
+      - description: Search by email optional field string
+        in: query
+        name: email
+        type: string
+      - description: Search by phone optional field string
+        in: query
+        name: phone
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-array_models_CustomerGet'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.CustomerGet'
+                  type: array
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      - Refresh: []
+      summary: Get Customers
+      tags:
+      - Customers
+    post:
+      consumes:
+      - application/json
+      description: Add Customer
+      parameters:
+      - description: Add Customer
+        in: body
+        name: customer
+        required: true
+        schema:
+          $ref: '#/definitions/models.CustomerPost'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_CustomerPost'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.CustomerPost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add a new Customer
+      tags:
+      - Customers
+  /blue_erp/customer/{customer_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Remove customer by ID
+      parameters:
+      - description: Customer ID
+        in: path
+        name: customer_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "503":
+          description: Service Unavailable
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Remove Customer by ID
+      tags:
+      - Customers
+    get:
+      consumes:
+      - application/json
+      description: Get customer by ID
+      parameters:
+      - description: Customer ID
+        in: path
+        name: customer_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_CustomerGet'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.CustomerGet'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Customer by ID
+      tags:
+      - Customers
+    patch:
+      consumes:
+      - application/json
+      description: Patch Customer
+      parameters:
+      - description: Patch Customer
+        in: body
+        name: customer
+        required: true
+        schema:
+          $ref: '#/definitions/models.CustomerPatch'
+      - description: Customer ID
+        in: path
+        name: customer_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_CustomerGet'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.CustomerPatch'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Patch Customer
+      tags:
+      - Customers
+  /blue_erp/customerinvoice/{customer_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Invoice Customer
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: Customer ID
+        in: path
+        name: customer_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.InvoiceGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Customer to Invoice
+      tags:
+      - CustomerInvoices
+  /blue_erp/customerinvoice/{invoice_id}/{customer_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete Invoice Customer
+      parameters:
+      - description: Invoice ID
+        in: path
+        name: invoice_id
+        required: true
+        type: string
+      - description: Customer ID
+        in: path
+        name: customer_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.CustomerPost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Delete Invoice
+      tags:
+      - CustomerInvoices
+    post:
+      consumes:
+      - application/json
+      description: Add Invoice Customer
+      parameters:
+      - description: Invoice ID
+        in: path
+        name: invoice_id
+        required: true
+        type: string
+      - description: Customer ID
+        in: path
+        name: customer_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add Customer to Invoice
+      tags:
+      - CustomerInvoices
+  /blue_erp/invoice:
+    get:
+      consumes:
+      - application/json
+      description: Get Invoices
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: Search by invoice_number optional field string
+        in: query
+        name: invoice_number
+        type: string
+      - description: Search by status optional field string
+        in: query
+        name: status
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-array_models_InvoiceGet'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.InvoiceGet'
+                  type: array
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      - Refresh: []
+      summary: Get Invoices
+      tags:
+      - Invoices
+    post:
+      consumes:
+      - application/json
+      description: Add Invoice
+      parameters:
+      - description: Add Invoice
+        in: body
+        name: invoice
+        required: true
+        schema:
+          $ref: '#/definitions/models.InvoicePost'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_InvoicePost'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.InvoicePost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add a new Invoice
+      tags:
+      - Invoices
+  /blue_erp/invoice/{invoice_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Remove invoice by ID
+      parameters:
+      - description: Invoice ID
+        in: path
+        name: invoice_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "503":
+          description: Service Unavailable
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Remove Invoice by ID
+      tags:
+      - Invoices
+    get:
+      consumes:
+      - application/json
+      description: Get invoice by ID
+      parameters:
+      - description: Invoice ID
+        in: path
+        name: invoice_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_InvoiceGet'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.InvoiceGet'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Invoice by ID
+      tags:
+      - Invoices
+    patch:
+      consumes:
+      - application/json
+      description: Patch Invoice
+      parameters:
+      - description: Patch Invoice
+        in: body
+        name: invoice
+        required: true
+        schema:
+          $ref: '#/definitions/models.InvoicePatch'
+      - description: Invoice ID
+        in: path
+        name: invoice_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_InvoiceGet'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.InvoicePatch'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Patch Invoice
+      tags:
+      - Invoices
+  /blue_erp/invoicecomplementcustomer/{customer_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Invoice Customer Not Complement
+      parameters:
+      - description: Customer ID
+        in: path
+        name: customer_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.InvoiceGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Customer to Invoice Not Complement
+      tags:
+      - CustomerInvoices
+  /blue_erp/invoicecomplementjournalentry/{journalentry_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Invoice JournalEntry Not Complement
+      parameters:
+      - description: JournalEntry ID
+        in: path
+        name: journalentry_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.InvoiceGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get JournalEntry to Invoice Not Complement
+      tags:
+      - JournalEntryInvoices
+  /blue_erp/invoiceinvoiceline/{invoice_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get InvoiceLine Invoice
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: Invoice ID
+        in: path
+        name: invoice_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.InvoiceLineGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Invoice to InvoiceLine
+      tags:
+      - InvoiceInvoiceLines
+  /blue_erp/invoiceinvoiceline/{invoiceline_id}/{invoice_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete InvoiceLine Invoice
+      parameters:
+      - description: InvoiceLine ID
+        in: path
+        name: invoiceline_id
+        required: true
+        type: string
+      - description: Invoice ID
+        in: path
+        name: invoice_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.InvoicePost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Delete InvoiceLine
+      tags:
+      - InvoiceInvoiceLines
+    post:
+      consumes:
+      - application/json
+      description: Add InvoiceLine Invoice
+      parameters:
+      - description: InvoiceLine ID
+        in: path
+        name: invoiceline_id
+        required: true
+        type: string
+      - description: Invoice ID
+        in: path
+        name: invoice_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add Invoice to InvoiceLine
+      tags:
+      - InvoiceInvoiceLines
+  /blue_erp/invoicejournalentry/{invoice_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get JournalEntry Invoice
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: Invoice ID
+        in: path
+        name: invoice_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.JournalEntryGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Invoice to JournalEntry
+      tags:
+      - InvoiceJournalEntrys
+  /blue_erp/invoicejournalentry/{journalentry_id}/{invoice_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete JournalEntry Invoice
+      parameters:
+      - description: JournalEntry ID
+        in: path
+        name: journalentry_id
+        required: true
+        type: string
+      - description: Invoice ID
+        in: path
+        name: invoice_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.InvoicePost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Delete JournalEntry
+      tags:
+      - InvoiceJournalEntrys
+    post:
+      consumes:
+      - application/json
+      description: Add JournalEntry Invoice
+      parameters:
+      - description: JournalEntry ID
+        in: path
+        name: journalentry_id
+        required: true
+        type: string
+      - description: Invoice ID
+        in: path
+        name: invoice_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add Invoice to JournalEntry
+      tags:
+      - InvoiceJournalEntrys
+  /blue_erp/invoiceline:
+    get:
+      consumes:
+      - application/json
+      description: Get InvoiceLines
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-array_models_InvoiceLineGet'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.InvoiceLineGet'
+                  type: array
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      - Refresh: []
+      summary: Get InvoiceLines
+      tags:
+      - InvoiceLines
+    post:
+      consumes:
+      - application/json
+      description: Add InvoiceLine
+      parameters:
+      - description: Add InvoiceLine
+        in: body
+        name: invoiceline
+        required: true
+        schema:
+          $ref: '#/definitions/models.InvoiceLinePost'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_InvoiceLinePost'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.InvoiceLinePost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add a new InvoiceLine
+      tags:
+      - InvoiceLines
+  /blue_erp/invoiceline/{invoiceline_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Remove invoiceline by ID
+      parameters:
+      - description: InvoiceLine ID
+        in: path
+        name: invoiceline_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "503":
+          description: Service Unavailable
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Remove InvoiceLine by ID
+      tags:
+      - InvoiceLines
+    get:
+      consumes:
+      - application/json
+      description: Get invoiceline by ID
+      parameters:
+      - description: InvoiceLine ID
+        in: path
+        name: invoiceline_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_InvoiceLineGet'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.InvoiceLineGet'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get InvoiceLine by ID
+      tags:
+      - InvoiceLines
+    patch:
+      consumes:
+      - application/json
+      description: Patch InvoiceLine
+      parameters:
+      - description: Patch InvoiceLine
+        in: body
+        name: invoiceline
+        required: true
+        schema:
+          $ref: '#/definitions/models.InvoiceLinePatch'
+      - description: InvoiceLine ID
+        in: path
+        name: invoiceline_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_InvoiceLineGet'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.InvoiceLinePatch'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Patch InvoiceLine
+      tags:
+      - InvoiceLines
+  /blue_erp/invoicelinecomplementinvoice/{invoice_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get InvoiceLine Invoice Not Complement
+      parameters:
+      - description: Invoice ID
+        in: path
+        name: invoice_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.InvoiceLineGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Invoice to InvoiceLine Not Complement
+      tags:
+      - InvoiceInvoiceLines
+  /blue_erp/invoicelinenoncomplementinvoice/{invoice_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get InvoiceLine Invoice Complement
+      parameters:
+      - description: Invoice ID
+        in: path
+        name: invoice_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.InvoiceLineGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Invoice to InvoiceLine Complement
+      tags:
+      - InvoiceInvoiceLines
+  /blue_erp/invoicenoncomplementcustomer/{customer_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Invoice Customer Complement
+      parameters:
+      - description: Customer ID
+        in: path
+        name: customer_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.InvoiceGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Customer to Invoice Complement
+      tags:
+      - CustomerInvoices
+  /blue_erp/invoicenoncomplementjournalentry/{journalentry_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Invoice JournalEntry Complement
+      parameters:
+      - description: JournalEntry ID
+        in: path
+        name: journalentry_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.InvoiceGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get JournalEntry to Invoice Complement
+      tags:
+      - JournalEntryInvoices
+  /blue_erp/journalentry:
+    get:
+      consumes:
+      - application/json
+      description: Get JournalEntrys
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: Search by reference_number optional field string
+        in: query
+        name: reference_number
+        type: string
+      - description: Search by status optional field string
+        in: query
+        name: status
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-array_models_JournalEntryGet'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.JournalEntryGet'
+                  type: array
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      - Refresh: []
+      summary: Get JournalEntrys
+      tags:
+      - JournalEntrys
+    post:
+      consumes:
+      - application/json
+      description: Add JournalEntry
+      parameters:
+      - description: Add JournalEntry
+        in: body
+        name: journalentry
+        required: true
+        schema:
+          $ref: '#/definitions/models.JournalEntryPost'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_JournalEntryPost'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.JournalEntryPost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add a new JournalEntry
+      tags:
+      - JournalEntrys
+  /blue_erp/journalentry/{journalentry_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Remove journalentry by ID
+      parameters:
+      - description: JournalEntry ID
+        in: path
+        name: journalentry_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "503":
+          description: Service Unavailable
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Remove JournalEntry by ID
+      tags:
+      - JournalEntrys
+    get:
+      consumes:
+      - application/json
+      description: Get journalentry by ID
+      parameters:
+      - description: JournalEntry ID
+        in: path
+        name: journalentry_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_JournalEntryGet'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.JournalEntryGet'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get JournalEntry by ID
+      tags:
+      - JournalEntrys
+    patch:
+      consumes:
+      - application/json
+      description: Patch JournalEntry
+      parameters:
+      - description: Patch JournalEntry
+        in: body
+        name: journalentry
+        required: true
+        schema:
+          $ref: '#/definitions/models.JournalEntryPatch'
+      - description: JournalEntry ID
+        in: path
+        name: journalentry_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_JournalEntryGet'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.JournalEntryPatch'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Patch JournalEntry
+      tags:
+      - JournalEntrys
+  /blue_erp/journalentrycomplementinvoice/{invoice_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get JournalEntry Invoice Not Complement
+      parameters:
+      - description: Invoice ID
+        in: path
+        name: invoice_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.JournalEntryGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Invoice to JournalEntry Not Complement
+      tags:
+      - InvoiceJournalEntrys
+  /blue_erp/journalentrycomplementledgerentry/{ledgerentry_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get JournalEntry LedgerEntry Not Complement
+      parameters:
+      - description: LedgerEntry ID
+        in: path
+        name: ledgerentry_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.JournalEntryGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get LedgerEntry to JournalEntry Not Complement
+      tags:
+      - LedgerEntryJournalEntrys
+  /blue_erp/journalentryinvoice/{invoice_id}/{journalentry_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete Invoice JournalEntry
+      parameters:
+      - description: Invoice ID
+        in: path
+        name: invoice_id
+        required: true
+        type: string
+      - description: JournalEntry ID
+        in: path
+        name: journalentry_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.JournalEntryPost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Delete Invoice
+      tags:
+      - JournalEntryInvoices
+    post:
+      consumes:
+      - application/json
+      description: Add Invoice JournalEntry
+      parameters:
+      - description: Invoice ID
+        in: path
+        name: invoice_id
+        required: true
+        type: string
+      - description: JournalEntry ID
+        in: path
+        name: journalentry_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add JournalEntry to Invoice
+      tags:
+      - JournalEntryInvoices
+  /blue_erp/journalentryinvoice/{journalentry_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Invoice JournalEntry
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: JournalEntry ID
+        in: path
+        name: journalentry_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.InvoiceGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get JournalEntry to Invoice
+      tags:
+      - JournalEntryInvoices
+  /blue_erp/journalentryledgerentry/{journalentry_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get LedgerEntry JournalEntry
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: JournalEntry ID
+        in: path
+        name: journalentry_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.LedgerEntryGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get JournalEntry to LedgerEntry
+      tags:
+      - JournalEntryLedgerEntrys
+  /blue_erp/journalentryledgerentry/{ledgerentry_id}/{journalentry_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete LedgerEntry JournalEntry
+      parameters:
+      - description: LedgerEntry ID
+        in: path
+        name: ledgerentry_id
+        required: true
+        type: string
+      - description: JournalEntry ID
+        in: path
+        name: journalentry_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.JournalEntryPost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Delete LedgerEntry
+      tags:
+      - JournalEntryLedgerEntrys
+    post:
+      consumes:
+      - application/json
+      description: Add LedgerEntry JournalEntry
+      parameters:
+      - description: LedgerEntry ID
+        in: path
+        name: ledgerentry_id
+        required: true
+        type: string
+      - description: JournalEntry ID
+        in: path
+        name: journalentry_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add JournalEntry to LedgerEntry
+      tags:
+      - JournalEntryLedgerEntrys
+  /blue_erp/journalentrynoncomplementinvoice/{invoice_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get JournalEntry Invoice Complement
+      parameters:
+      - description: Invoice ID
+        in: path
+        name: invoice_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.JournalEntryGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Invoice to JournalEntry Complement
+      tags:
+      - InvoiceJournalEntrys
+  /blue_erp/journalentrynoncomplementledgerentry/{ledgerentry_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get JournalEntry LedgerEntry Complement
+      parameters:
+      - description: LedgerEntry ID
+        in: path
+        name: ledgerentry_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.JournalEntryGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get LedgerEntry to JournalEntry Complement
+      tags:
+      - LedgerEntryJournalEntrys
+  /blue_erp/ledgerentry:
+    get:
+      consumes:
+      - application/json
+      description: Get LedgerEntrys
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: Search by account_code optional field string
+        in: query
+        name: account_code
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-array_models_LedgerEntryGet'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.LedgerEntryGet'
+                  type: array
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      - Refresh: []
+      summary: Get LedgerEntrys
+      tags:
+      - LedgerEntrys
+    post:
+      consumes:
+      - application/json
+      description: Add LedgerEntry
+      parameters:
+      - description: Add LedgerEntry
+        in: body
+        name: ledgerentry
+        required: true
+        schema:
+          $ref: '#/definitions/models.LedgerEntryPost'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_LedgerEntryPost'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.LedgerEntryPost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add a new LedgerEntry
+      tags:
+      - LedgerEntrys
+  /blue_erp/ledgerentry/{ledgerentry_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Remove ledgerentry by ID
+      parameters:
+      - description: LedgerEntry ID
+        in: path
+        name: ledgerentry_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "503":
+          description: Service Unavailable
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Remove LedgerEntry by ID
+      tags:
+      - LedgerEntrys
+    get:
+      consumes:
+      - application/json
+      description: Get ledgerentry by ID
+      parameters:
+      - description: LedgerEntry ID
+        in: path
+        name: ledgerentry_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_LedgerEntryGet'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.LedgerEntryGet'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get LedgerEntry by ID
+      tags:
+      - LedgerEntrys
+    patch:
+      consumes:
+      - application/json
+      description: Patch LedgerEntry
+      parameters:
+      - description: Patch LedgerEntry
+        in: body
+        name: ledgerentry
+        required: true
+        schema:
+          $ref: '#/definitions/models.LedgerEntryPatch'
+      - description: LedgerEntry ID
+        in: path
+        name: ledgerentry_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_LedgerEntryGet'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.LedgerEntryPatch'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Patch LedgerEntry
+      tags:
+      - LedgerEntrys
+  /blue_erp/ledgerentrycomplementjournalentry/{journalentry_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get LedgerEntry JournalEntry Not Complement
+      parameters:
+      - description: JournalEntry ID
+        in: path
+        name: journalentry_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.LedgerEntryGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get JournalEntry to LedgerEntry Not Complement
+      tags:
+      - JournalEntryLedgerEntrys
+  /blue_erp/ledgerentryjournalentry/{journalentry_id}/{ledgerentry_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete JournalEntry LedgerEntry
+      parameters:
+      - description: JournalEntry ID
+        in: path
+        name: journalentry_id
+        required: true
+        type: string
+      - description: LedgerEntry ID
+        in: path
+        name: ledgerentry_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.LedgerEntryPost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Delete JournalEntry
+      tags:
+      - LedgerEntryJournalEntrys
+    post:
+      consumes:
+      - application/json
+      description: Add JournalEntry LedgerEntry
+      parameters:
+      - description: JournalEntry ID
+        in: path
+        name: journalentry_id
+        required: true
+        type: string
+      - description: LedgerEntry ID
+        in: path
+        name: ledgerentry_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add LedgerEntry to JournalEntry
+      tags:
+      - LedgerEntryJournalEntrys
+  /blue_erp/ledgerentryjournalentry/{ledgerentry_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get JournalEntry LedgerEntry
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: LedgerEntry ID
+        in: path
+        name: ledgerentry_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.JournalEntryGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get LedgerEntry to JournalEntry
+      tags:
+      - LedgerEntryJournalEntrys
+  /blue_erp/ledgerentrynoncomplementjournalentry/{journalentry_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get LedgerEntry JournalEntry Complement
+      parameters:
+      - description: JournalEntry ID
+        in: path
+        name: journalentry_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.LedgerEntryGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get JournalEntry to LedgerEntry Complement
+      tags:
+      - JournalEntryLedgerEntrys
+securityDefinitions:
+  ApiKeyAuth:
+    description: Description for what is this security definition being used
+    in: header
+    name: X-APP-TOKEN
+    type: apiKey
+  Refresh:
+    description: Description for what is this security definition being used
+    in: header
+    name: X-REFRESH-TOKEN
+    type: apiKey
+swagger: "2.0"

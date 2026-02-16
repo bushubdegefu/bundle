@@ -1,0 +1,2173 @@
+basePath: /api/v1
+definitions:
+  common.ResponseHTTP-any:
+    properties:
+      data: {}
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponseHTTP-models_ProductGet:
+    properties:
+      data:
+        $ref: '#/definitions/models.ProductGet'
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponseHTTP-models_ProductPost:
+    properties:
+      data:
+        $ref: '#/definitions/models.ProductPost'
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponseHTTP-models_StockGet:
+    properties:
+      data:
+        $ref: '#/definitions/models.StockGet'
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponseHTTP-models_StockMovementGet:
+    properties:
+      data:
+        $ref: '#/definitions/models.StockMovementGet'
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponseHTTP-models_StockMovementPost:
+    properties:
+      data:
+        $ref: '#/definitions/models.StockMovementPost'
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponseHTTP-models_StockPost:
+    properties:
+      data:
+        $ref: '#/definitions/models.StockPost'
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponseHTTP-models_WarehouseGet:
+    properties:
+      data:
+        $ref: '#/definitions/models.WarehouseGet'
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponseHTTP-models_WarehousePost:
+    properties:
+      data:
+        $ref: '#/definitions/models.WarehousePost'
+      details:
+        type: string
+      success:
+        type: boolean
+    type: object
+  common.ResponsePagination-any:
+    properties:
+      data: {}
+      details:
+        type: string
+      page:
+        type: integer
+      pages:
+        type: integer
+      size:
+        type: integer
+      success:
+        type: boolean
+      total:
+        type: integer
+    type: object
+  common.ResponsePagination-array_models_ProductGet:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/models.ProductGet'
+        type: array
+      details:
+        type: string
+      page:
+        type: integer
+      pages:
+        type: integer
+      size:
+        type: integer
+      success:
+        type: boolean
+      total:
+        type: integer
+    type: object
+  common.ResponsePagination-array_models_StockGet:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/models.StockGet'
+        type: array
+      details:
+        type: string
+      page:
+        type: integer
+      pages:
+        type: integer
+      size:
+        type: integer
+      success:
+        type: boolean
+      total:
+        type: integer
+    type: object
+  common.ResponsePagination-array_models_StockMovementGet:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/models.StockMovementGet'
+        type: array
+      details:
+        type: string
+      page:
+        type: integer
+      pages:
+        type: integer
+      size:
+        type: integer
+      success:
+        type: boolean
+      total:
+        type: integer
+    type: object
+  common.ResponsePagination-array_models_WarehouseGet:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/models.WarehouseGet'
+        type: array
+      details:
+        type: string
+      page:
+        type: integer
+      pages:
+        type: integer
+      size:
+        type: integer
+      success:
+        type: boolean
+      total:
+        type: integer
+    type: object
+  models.ProductGet:
+    description: ProductGet type information
+    properties:
+      active:
+        type: boolean
+      createdAt:
+        type: string
+      description:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      safety_stock:
+        type: integer
+      sku:
+        type: string
+      updatedAt:
+        type: string
+    type: object
+  models.ProductPatch:
+    description: ProductPatch type information
+    properties:
+      active:
+        type: boolean
+      description:
+        type: string
+      name:
+        type: string
+      safety_stock:
+        type: integer
+      sku:
+        type: string
+    type: object
+  models.ProductPost:
+    description: ProductPost type information
+    properties:
+      active:
+        type: boolean
+      description:
+        type: string
+      name:
+        type: string
+      safety_stock:
+        type: integer
+      sku:
+        type: string
+    type: object
+  models.StockGet:
+    description: StockGet type information
+    properties:
+      available_quantity:
+        type: integer
+      createdAt:
+        type: string
+      id:
+        type: integer
+      product_id:
+        type: integer
+      reserved_quantity:
+        type: integer
+      updatedAt:
+        type: string
+      warehouse_id:
+        type: integer
+    type: object
+  models.StockMovementGet:
+    description: StockMovementGet type information
+    properties:
+      createdAt:
+        type: string
+      id:
+        type: integer
+      movement_type:
+        type: string
+      quantity:
+        type: integer
+      reference_id:
+        type: integer
+      reference_type:
+        type: string
+      stock_id:
+        type: integer
+      updatedAt:
+        type: string
+    type: object
+  models.StockMovementPatch:
+    description: StockMovementPatch type information
+    properties:
+      movement_type:
+        type: string
+      quantity:
+        type: integer
+      reference_type:
+        type: string
+    type: object
+  models.StockMovementPost:
+    description: StockMovementPost type information
+    properties:
+      movement_type:
+        type: string
+      quantity:
+        type: integer
+      reference_id:
+        type: integer
+      reference_type:
+        type: string
+      stock_id:
+        type: integer
+    type: object
+  models.StockPatch:
+    description: StockPatch type information
+    properties:
+      available_quantity:
+        type: integer
+      reserved_quantity:
+        type: integer
+    type: object
+  models.StockPost:
+    description: StockPost type information
+    properties:
+      available_quantity:
+        type: integer
+      product_id:
+        type: integer
+      reserved_quantity:
+        type: integer
+      warehouse_id:
+        type: integer
+    type: object
+  models.WarehouseGet:
+    description: WarehouseGet type information
+    properties:
+      createdAt:
+        type: string
+      id:
+        type: integer
+      location:
+        type: string
+      name:
+        type: string
+      updatedAt:
+        type: string
+    type: object
+  models.WarehousePatch:
+    description: WarehousePatch type information
+    properties:
+      location:
+        type: string
+      name:
+        type: string
+    type: object
+  models.WarehousePost:
+    description: WarehousePost type information
+    properties:
+      location:
+        type: string
+      name:
+        type: string
+    type: object
+info:
+  contact: {}
+  description: This is blue-inventory API OPENAPI Documentation.
+  termsOfService: http://swagger.io/terms/
+  title: Swagger blue-inventory API
+  version: "0.1"
+paths:
+  /blue_inventory/product:
+    get:
+      consumes:
+      - application/json
+      description: Get Products
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: Search by sku optional field string
+        in: query
+        name: sku
+        type: string
+      - description: Search by name optional field string
+        in: query
+        name: name
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-array_models_ProductGet'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.ProductGet'
+                  type: array
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      - Refresh: []
+      summary: Get Products
+      tags:
+      - Products
+    post:
+      consumes:
+      - application/json
+      description: Add Product
+      parameters:
+      - description: Add Product
+        in: body
+        name: product
+        required: true
+        schema:
+          $ref: '#/definitions/models.ProductPost'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_ProductPost'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.ProductPost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add a new Product
+      tags:
+      - Products
+  /blue_inventory/product/{product_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Remove product by ID
+      parameters:
+      - description: Product ID
+        in: path
+        name: product_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "503":
+          description: Service Unavailable
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Remove Product by ID
+      tags:
+      - Products
+    get:
+      consumes:
+      - application/json
+      description: Get product by ID
+      parameters:
+      - description: Product ID
+        in: path
+        name: product_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_ProductGet'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.ProductGet'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Product by ID
+      tags:
+      - Products
+    patch:
+      consumes:
+      - application/json
+      description: Patch Product
+      parameters:
+      - description: Patch Product
+        in: body
+        name: product
+        required: true
+        schema:
+          $ref: '#/definitions/models.ProductPatch'
+      - description: Product ID
+        in: path
+        name: product_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_ProductGet'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.ProductPatch'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Patch Product
+      tags:
+      - Products
+  /blue_inventory/productcomplementstock/{stock_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Product Stock Not Complement
+      parameters:
+      - description: Stock ID
+        in: path
+        name: stock_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.ProductGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Stock to Product Not Complement
+      tags:
+      - StockProducts
+  /blue_inventory/productnoncomplementstock/{stock_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Product Stock Complement
+      parameters:
+      - description: Stock ID
+        in: path
+        name: stock_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.ProductGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Stock to Product Complement
+      tags:
+      - StockProducts
+  /blue_inventory/productstock/{product_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Stock Product
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: Product ID
+        in: path
+        name: product_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.StockGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Product to Stock
+      tags:
+      - ProductStocks
+  /blue_inventory/productstock/{stock_id}/{product_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete Stock Product
+      parameters:
+      - description: Stock ID
+        in: path
+        name: stock_id
+        required: true
+        type: string
+      - description: Product ID
+        in: path
+        name: product_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.ProductPost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Delete Stock
+      tags:
+      - ProductStocks
+    post:
+      consumes:
+      - application/json
+      description: Add Stock Product
+      parameters:
+      - description: Stock ID
+        in: path
+        name: stock_id
+        required: true
+        type: string
+      - description: Product ID
+        in: path
+        name: product_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add Product to Stock
+      tags:
+      - ProductStocks
+  /blue_inventory/stock:
+    get:
+      consumes:
+      - application/json
+      description: Get Stocks
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-array_models_StockGet'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.StockGet'
+                  type: array
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      - Refresh: []
+      summary: Get Stocks
+      tags:
+      - Stocks
+    post:
+      consumes:
+      - application/json
+      description: Add Stock
+      parameters:
+      - description: Add Stock
+        in: body
+        name: stock
+        required: true
+        schema:
+          $ref: '#/definitions/models.StockPost'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_StockPost'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.StockPost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add a new Stock
+      tags:
+      - Stocks
+  /blue_inventory/stock/{stock_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Remove stock by ID
+      parameters:
+      - description: Stock ID
+        in: path
+        name: stock_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "503":
+          description: Service Unavailable
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Remove Stock by ID
+      tags:
+      - Stocks
+    get:
+      consumes:
+      - application/json
+      description: Get stock by ID
+      parameters:
+      - description: Stock ID
+        in: path
+        name: stock_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_StockGet'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.StockGet'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Stock by ID
+      tags:
+      - Stocks
+    patch:
+      consumes:
+      - application/json
+      description: Patch Stock
+      parameters:
+      - description: Patch Stock
+        in: body
+        name: stock
+        required: true
+        schema:
+          $ref: '#/definitions/models.StockPatch'
+      - description: Stock ID
+        in: path
+        name: stock_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_StockGet'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.StockPatch'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Patch Stock
+      tags:
+      - Stocks
+  /blue_inventory/stockcomplementproduct/{product_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Stock Product Not Complement
+      parameters:
+      - description: Product ID
+        in: path
+        name: product_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.StockGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Product to Stock Not Complement
+      tags:
+      - ProductStocks
+  /blue_inventory/stockcomplementstockmovement/{stockmovement_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Stock StockMovement Not Complement
+      parameters:
+      - description: StockMovement ID
+        in: path
+        name: stockmovement_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.StockGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get StockMovement to Stock Not Complement
+      tags:
+      - StockMovementStocks
+  /blue_inventory/stockcomplementwarehouse/{warehouse_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Stock Warehouse Not Complement
+      parameters:
+      - description: Warehouse ID
+        in: path
+        name: warehouse_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.StockGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Warehouse to Stock Not Complement
+      tags:
+      - WarehouseStocks
+  /blue_inventory/stockmovement:
+    get:
+      consumes:
+      - application/json
+      description: Get StockMovements
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: Search by reference_type optional field string
+        in: query
+        name: reference_type
+        type: string
+      - description: Search by reference_id optional field string
+        in: query
+        name: reference_id
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-array_models_StockMovementGet'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.StockMovementGet'
+                  type: array
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      - Refresh: []
+      summary: Get StockMovements
+      tags:
+      - StockMovements
+    post:
+      consumes:
+      - application/json
+      description: Add StockMovement
+      parameters:
+      - description: Add StockMovement
+        in: body
+        name: stockmovement
+        required: true
+        schema:
+          $ref: '#/definitions/models.StockMovementPost'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_StockMovementPost'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.StockMovementPost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add a new StockMovement
+      tags:
+      - StockMovements
+  /blue_inventory/stockmovement/{stockmovement_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Remove stockmovement by ID
+      parameters:
+      - description: StockMovement ID
+        in: path
+        name: stockmovement_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "503":
+          description: Service Unavailable
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Remove StockMovement by ID
+      tags:
+      - StockMovements
+    get:
+      consumes:
+      - application/json
+      description: Get stockmovement by ID
+      parameters:
+      - description: StockMovement ID
+        in: path
+        name: stockmovement_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_StockMovementGet'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.StockMovementGet'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get StockMovement by ID
+      tags:
+      - StockMovements
+    patch:
+      consumes:
+      - application/json
+      description: Patch StockMovement
+      parameters:
+      - description: Patch StockMovement
+        in: body
+        name: stockmovement
+        required: true
+        schema:
+          $ref: '#/definitions/models.StockMovementPatch'
+      - description: StockMovement ID
+        in: path
+        name: stockmovement_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_StockMovementGet'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.StockMovementPatch'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Patch StockMovement
+      tags:
+      - StockMovements
+  /blue_inventory/stockmovementcomplementstock/{stock_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get StockMovement Stock Not Complement
+      parameters:
+      - description: Stock ID
+        in: path
+        name: stock_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.StockMovementGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Stock to StockMovement Not Complement
+      tags:
+      - StockStockMovements
+  /blue_inventory/stockmovementnoncomplementstock/{stock_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get StockMovement Stock Complement
+      parameters:
+      - description: Stock ID
+        in: path
+        name: stock_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.StockMovementGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Stock to StockMovement Complement
+      tags:
+      - StockStockMovements
+  /blue_inventory/stockmovementstock/{stock_id}/{stockmovement_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete Stock StockMovement
+      parameters:
+      - description: Stock ID
+        in: path
+        name: stock_id
+        required: true
+        type: string
+      - description: StockMovement ID
+        in: path
+        name: stockmovement_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.StockMovementPost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Delete Stock
+      tags:
+      - StockMovementStocks
+    post:
+      consumes:
+      - application/json
+      description: Add Stock StockMovement
+      parameters:
+      - description: Stock ID
+        in: path
+        name: stock_id
+        required: true
+        type: string
+      - description: StockMovement ID
+        in: path
+        name: stockmovement_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add StockMovement to Stock
+      tags:
+      - StockMovementStocks
+  /blue_inventory/stockmovementstock/{stockmovement_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Stock StockMovement
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: StockMovement ID
+        in: path
+        name: stockmovement_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.StockGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get StockMovement to Stock
+      tags:
+      - StockMovementStocks
+  /blue_inventory/stocknoncomplementproduct/{product_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Stock Product Complement
+      parameters:
+      - description: Product ID
+        in: path
+        name: product_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.StockGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Product to Stock Complement
+      tags:
+      - ProductStocks
+  /blue_inventory/stocknoncomplementstockmovement/{stockmovement_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Stock StockMovement Complement
+      parameters:
+      - description: StockMovement ID
+        in: path
+        name: stockmovement_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.StockGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get StockMovement to Stock Complement
+      tags:
+      - StockMovementStocks
+  /blue_inventory/stocknoncomplementwarehouse/{warehouse_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Stock Warehouse Complement
+      parameters:
+      - description: Warehouse ID
+        in: path
+        name: warehouse_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.StockGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Warehouse to Stock Complement
+      tags:
+      - WarehouseStocks
+  /blue_inventory/stockproduct/{product_id}/{stock_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete Product Stock
+      parameters:
+      - description: Product ID
+        in: path
+        name: product_id
+        required: true
+        type: string
+      - description: Stock ID
+        in: path
+        name: stock_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.StockPost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Delete Product
+      tags:
+      - StockProducts
+    post:
+      consumes:
+      - application/json
+      description: Add Product Stock
+      parameters:
+      - description: Product ID
+        in: path
+        name: product_id
+        required: true
+        type: string
+      - description: Stock ID
+        in: path
+        name: stock_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add Stock to Product
+      tags:
+      - StockProducts
+  /blue_inventory/stockproduct/{stock_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Product Stock
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: Stock ID
+        in: path
+        name: stock_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.ProductGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Stock to Product
+      tags:
+      - StockProducts
+  /blue_inventory/stockstockmovement/{stock_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get StockMovement Stock
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: Stock ID
+        in: path
+        name: stock_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.StockMovementGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Stock to StockMovement
+      tags:
+      - StockStockMovements
+  /blue_inventory/stockstockmovement/{stockmovement_id}/{stock_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete StockMovement Stock
+      parameters:
+      - description: StockMovement ID
+        in: path
+        name: stockmovement_id
+        required: true
+        type: string
+      - description: Stock ID
+        in: path
+        name: stock_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.StockPost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Delete StockMovement
+      tags:
+      - StockStockMovements
+    post:
+      consumes:
+      - application/json
+      description: Add StockMovement Stock
+      parameters:
+      - description: StockMovement ID
+        in: path
+        name: stockmovement_id
+        required: true
+        type: string
+      - description: Stock ID
+        in: path
+        name: stock_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add Stock to StockMovement
+      tags:
+      - StockStockMovements
+  /blue_inventory/stockwarehouse/{stock_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Warehouse Stock
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: Stock ID
+        in: path
+        name: stock_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.WarehouseGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Stock to Warehouse
+      tags:
+      - StockWarehouses
+  /blue_inventory/stockwarehouse/{warehouse_id}/{stock_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete Warehouse Stock
+      parameters:
+      - description: Warehouse ID
+        in: path
+        name: warehouse_id
+        required: true
+        type: string
+      - description: Stock ID
+        in: path
+        name: stock_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.StockPost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Delete Warehouse
+      tags:
+      - StockWarehouses
+    post:
+      consumes:
+      - application/json
+      description: Add Warehouse Stock
+      parameters:
+      - description: Warehouse ID
+        in: path
+        name: warehouse_id
+        required: true
+        type: string
+      - description: Stock ID
+        in: path
+        name: stock_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add Stock to Warehouse
+      tags:
+      - StockWarehouses
+  /blue_inventory/warehouse:
+    get:
+      consumes:
+      - application/json
+      description: Get Warehouses
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: Search by name optional field string
+        in: query
+        name: name
+        type: string
+      - description: Search by location optional field string
+        in: query
+        name: location
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-array_models_WarehouseGet'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.WarehouseGet'
+                  type: array
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      - Refresh: []
+      summary: Get Warehouses
+      tags:
+      - Warehouses
+    post:
+      consumes:
+      - application/json
+      description: Add Warehouse
+      parameters:
+      - description: Add Warehouse
+        in: body
+        name: warehouse
+        required: true
+        schema:
+          $ref: '#/definitions/models.WarehousePost'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_WarehousePost'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.WarehousePost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add a new Warehouse
+      tags:
+      - Warehouses
+  /blue_inventory/warehouse/{warehouse_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Remove warehouse by ID
+      parameters:
+      - description: Warehouse ID
+        in: path
+        name: warehouse_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "503":
+          description: Service Unavailable
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Remove Warehouse by ID
+      tags:
+      - Warehouses
+    get:
+      consumes:
+      - application/json
+      description: Get warehouse by ID
+      parameters:
+      - description: Warehouse ID
+        in: path
+        name: warehouse_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_WarehouseGet'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.WarehouseGet'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Warehouse by ID
+      tags:
+      - Warehouses
+    patch:
+      consumes:
+      - application/json
+      description: Patch Warehouse
+      parameters:
+      - description: Patch Warehouse
+        in: body
+        name: warehouse
+        required: true
+        schema:
+          $ref: '#/definitions/models.WarehousePatch'
+      - description: Warehouse ID
+        in: path
+        name: warehouse_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-models_WarehouseGet'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.WarehousePatch'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Patch Warehouse
+      tags:
+      - Warehouses
+  /blue_inventory/warehousecomplementstock/{stock_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Warehouse Stock Not Complement
+      parameters:
+      - description: Stock ID
+        in: path
+        name: stock_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.WarehouseGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Stock to Warehouse Not Complement
+      tags:
+      - StockWarehouses
+  /blue_inventory/warehousenoncomplementstock/{stock_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Warehouse Stock Complement
+      parameters:
+      - description: Stock ID
+        in: path
+        name: stock_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.WarehouseGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Stock to Warehouse Complement
+      tags:
+      - StockWarehouses
+  /blue_inventory/warehousestock/{stock_id}/{warehouse_id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete Stock Warehouse
+      parameters:
+      - description: Stock ID
+        in: path
+        name: stock_id
+        required: true
+        type: string
+      - description: Warehouse ID
+        in: path
+        name: warehouse_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponseHTTP-any'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.WarehousePost'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Delete Stock
+      tags:
+      - WarehouseStocks
+    post:
+      consumes:
+      - application/json
+      description: Add Stock Warehouse
+      parameters:
+      - description: Stock ID
+        in: path
+        name: stock_id
+        required: true
+        type: string
+      - description: Warehouse ID
+        in: path
+        name: warehouse_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Add Warehouse to Stock
+      tags:
+      - WarehouseStocks
+  /blue_inventory/warehousestock/{warehouse_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Stock Warehouse
+      parameters:
+      - description: page
+        in: query
+        name: page
+        required: true
+        type: integer
+      - description: page size
+        in: query
+        name: size
+        required: true
+        type: integer
+      - description: Warehouse ID
+        in: path
+        name: warehouse_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/common.ResponsePagination-any'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.StockGet'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/common.ResponseHTTP-any'
+      security:
+      - ApiKeyAuth: []
+      summary: Get Warehouse to Stock
+      tags:
+      - WarehouseStocks
+securityDefinitions:
+  ApiKeyAuth:
+    description: Description for what is this security definition being used
+    in: header
+    name: X-APP-TOKEN
+    type: apiKey
+  Refresh:
+    description: Description for what is this security definition being used
+    in: header
+    name: X-REFRESH-TOKEN
+    type: apiKey
+swagger: "2.0"

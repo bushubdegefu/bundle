@@ -1,0 +1,226 @@
+{
+  "project_name": "github.com/bushubdegefu/blue-bundle",
+  "app_name": "blue-erp",
+  "models": [
+    {
+      "name": "Customer",
+      "snow_flake": true,
+      "search_fields": ["name", "email", "phone"],
+      "get_one_fields": ["email", "uuid"],
+      "rln_model": ["Invoice$otm"],
+      "fields": [
+        {
+          "name": "ID",
+          "type": "uint64",
+          "annotation": "gorm:\"primaryKey\" json:\"id\"",
+          "curd_flag": "true$false$false$false$false$false",
+          "db_type": "BIGINT PRIMARY KEY"
+        },
+        {
+          "name": "UUID",
+          "type": "string",
+          "annotation": "gorm:\"not null;unique\" json:\"uuid\"",
+          "curd_flag": "true$false$false$false$true$false",
+          "db_type": "TEXT NOT NULL UNIQUE"
+        },
+        {
+          "name": "Name",
+          "type": "string",
+          "annotation": "gorm:\"not null\" json:\"name\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "TEXT NOT NULL"
+        },
+        {
+          "name": "Email",
+          "type": "string",
+          "annotation": "gorm:\"not null\" json:\"email\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "TEXT NOT NULL"
+        },
+        {
+          "name": "Phone",
+          "type": "string",
+          "annotation": "gorm:\"not null\" json:\"phone\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "TEXT NOT NULL"
+        }
+      ]
+    },
+    {
+      "name": "Invoice",
+      "snow_flake": true,
+      "search_fields": ["invoice_number", "status"],
+      "get_one_fields": ["invoice_number"],
+      "rln_model": ["InvoiceLine$otm", "JournalEntry$otm"],
+      "fields": [
+        {
+          "name": "ID",
+          "type": "uint64",
+          "annotation": "gorm:\"primaryKey\" json:\"id\"",
+          "curd_flag": "true$false$false$false$false$false",
+          "db_type": "BIGINT PRIMARY KEY"
+        },
+        {
+          "name": "InvoiceNumber",
+          "type": "string",
+          "annotation": "gorm:\"not null;unique\" json:\"invoice_number\"",
+          "curd_flag": "true$true$false$false$true$false",
+          "db_type": "TEXT NOT NULL UNIQUE"
+        },
+        {
+          "name": "CustomerID",
+          "type": "*uint64",
+          "annotation": "gorm:\"not null\" json:\"customer_id\"",
+          "curd_flag": "true$true$false$false$true$false",
+          "db_type": "BIGINT REFERENCES customers(id)"
+        },
+        {
+          "name": "TotalAmount",
+          "type": "float64",
+          "annotation": "gorm:\"not null\" json:\"total_amount\"",
+          "curd_flag": "true$true$true$false$true$false",
+          "db_type": "NUMERIC(18,2) NOT NULL"
+        },
+        {
+          "name": "Status",
+          "type": "string",
+          "annotation": "gorm:\"not null\" json:\"status\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "TEXT NOT NULL"
+        }
+      ]
+    },
+    {
+      "name": "InvoiceLine",
+      "snow_flake": true,
+      "search_fields": [],
+      "get_one_fields": [],
+      "rln_model": [],
+      "fields": [
+        {
+          "name": "ID",
+          "type": "uint64",
+          "annotation": "gorm:\"primaryKey\" json:\"id\"",
+          "curd_flag": "true$false$false$false$false$false",
+          "db_type": "BIGINT PRIMARY KEY"
+        },
+        {
+          "name": "InvoiceID",
+          "type": "*uint64",
+          "annotation": "gorm:\"not null\" json:\"invoice_id\"",
+          "curd_flag": "true$true$true$true$true$false",
+          "db_type": "BIGINT REFERENCES invoices(id)"
+        },
+        {
+          "name": "Description",
+          "type": "string",
+          "annotation": "gorm:\"not null\" json:\"description\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "TEXT NOT NULL"
+        },
+        {
+          "name": "Quantity",
+          "type": "int",
+          "annotation": "gorm:\"not null\" json:\"quantity\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "INTEGER NOT NULL"
+        },
+        {
+          "name": "UnitPrice",
+          "type": "float64",
+          "annotation": "gorm:\"not null\" json:\"unit_price\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "NUMERIC(18,2) NOT NULL"
+        }
+      ]
+    },
+    {
+      "name": "JournalEntry",
+      "snow_flake": true,
+      "search_fields": ["reference_number", "status"],
+      "get_one_fields": ["reference_number"],
+      "rln_model": ["LedgerEntry$otm"],
+      "fields": [
+        {
+          "name": "ID",
+          "type": "uint64",
+          "annotation": "gorm:\"primaryKey\" json:\"id\"",
+          "curd_flag": "true$false$false$false$false$false",
+          "db_type": "BIGINT PRIMARY KEY"
+        },
+        {
+          "name": "ReferenceNumber",
+          "type": "string",
+          "annotation": "gorm:\"not null;unique\" json:\"reference_number\"",
+          "curd_flag": "true$true$true$false$true$false",
+          "db_type": "TEXT NOT NULL UNIQUE"
+        },
+        {
+          "name": "InvoiceID",
+          "type": "*uint64",
+          "annotation": "json:\"invoice_id\"",
+          "curd_flag": "true$true$true$false$true$false",
+          "db_type": "BIGINT REFERENCES invoices(id)"
+        },
+        {
+          "name": "DocumentType",
+          "type": "string",
+          "annotation": "gorm:\"not null\" json:\"document_type\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "TEXT NOT NULL"
+        },
+        {
+          "name": "Status",
+          "type": "string",
+          "annotation": "gorm:\"not null\" json:\"status\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "TEXT NOT NULL"
+        }
+      ]
+    },
+    {
+      "name": "LedgerEntry",
+      "snow_flake": true,
+      "search_fields": ["account_code"],
+      "get_one_fields": [],
+      "rln_model": [],
+      "fields": [
+        {
+          "name": "ID",
+          "type": "uint64",
+          "annotation": "gorm:\"primaryKey\" json:\"id\"",
+          "curd_flag": "true$false$false$false$false$false",
+          "db_type": "BIGINT PRIMARY KEY"
+        },
+        {
+          "name": "JournalEntryID",
+          "type": "*uint64",
+          "annotation": "gorm:\"not null\" json:\"journal_entry_id\"",
+          "curd_flag": "true$true$true$false$true$false",
+          "db_type": "BIGINT REFERENCES journal_entries(id)"
+        },
+        {
+          "name": "AccountCode",
+          "type": "string",
+          "annotation": "gorm:\"not null\" json:\"account_code\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "TEXT NOT NULL"
+        },
+        {
+          "name": "Debit",
+          "type": "float64",
+          "annotation": "gorm:\"default:0\" json:\"debit\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "NUMERIC(18,2) DEFAULT 0"
+        },
+        {
+          "name": "Credit",
+          "type": "float64",
+          "annotation": "gorm:\"default:0\" json:\"credit\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "NUMERIC(18,2) DEFAULT 0"
+        }
+      ]
+    }
+  ]
+}

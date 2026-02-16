@@ -1,0 +1,370 @@
+{
+  "project_name": "github.com/bushubdegefu/blue-bundle",
+  "app_name": "blue-oms",
+  "models": [
+    {
+      "name": "Order",
+      "snow_flake": true,
+      "search_fields": [
+        "order_number",
+        "status",
+        "payment_status"
+      ],
+      "get_one_fields": [
+        "order_number"
+      ],
+      "rln_model": [
+        "OrderItem$otm",
+        "Payment$otm",
+        "Shipment$otm",
+        "Refund$otm"
+      ],
+      "fields": [
+        {
+          "name": "ID",
+          "type": "uint64",
+          "annotation": "gorm:\"primaryKey\" json:\"id\"",
+          "curd_flag": "true$false$false$false$false$false",
+          "db_type": "BIGINT PRIMARY KEY"
+        },
+        {
+          "name": "OrderNumber",
+          "type": "string",
+          "annotation": "gorm:\"not null;unique\" json:\"order_number\"",
+          "curd_flag": "true$true$false$false$true$false",
+          "db_type": "TEXT NOT NULL UNIQUE"
+        },
+        {
+          "name": "CustomerID",
+          "type": "*uint64",
+          "annotation": "gorm:\"not null\" json:\"customer_id\"",
+          "curd_flag": "true$true$false$false$true$false",
+          "db_type": "BIGINT"
+        },
+        {
+          "name": "Status",
+          "type": "string",
+          "annotation": "gorm:\"not null\" json:\"status\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "TEXT NOT NULL"
+        },
+        {
+          "name": "PaymentStatus",
+          "type": "string",
+          "annotation": "gorm:\"not null\" json:\"payment_status\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "TEXT NOT NULL"
+        },
+        {
+          "name": "FulfillmentStatus",
+          "type": "string",
+          "annotation": "gorm:\"not null\" json:\"fulfillment_status\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "TEXT NOT NULL"
+        },
+        {
+          "name": "Currency",
+          "type": "string",
+          "annotation": "gorm:\"not null\" json:\"currency\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "TEXT NOT NULL"
+        },
+        {
+          "name": "SubtotalAmount",
+          "type": "float64",
+          "annotation": "gorm:\"not null\" json:\"subtotal_amount\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "NUMERIC(18,2) NOT NULL"
+        },
+        {
+          "name": "TaxAmount",
+          "type": "float64",
+          "annotation": "gorm:\"not null\" json:\"tax_amount\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "NUMERIC(18,2) NOT NULL"
+        },
+        {
+          "name": "ShippingAmount",
+          "type": "float64",
+          "annotation": "gorm:\"not null\" json:\"shipping_amount\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "NUMERIC(18,2) NOT NULL"
+        },
+        {
+          "name": "DiscountAmount",
+          "type": "float64",
+          "annotation": "gorm:\"not null\" json:\"discount_amount\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "NUMERIC(18,2) NOT NULL"
+        },
+        {
+          "name": "TotalAmount",
+          "type": "float64",
+          "annotation": "gorm:\"not null\" json:\"total_amount\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "NUMERIC(18,2) NOT NULL"
+        }
+      ]
+    },
+    {
+      "name": "OrderItem",
+      "snow_flake": true,
+      "search_fields": [
+        "order_id",
+        "product_id"
+      ],
+      "get_one_fields": [],
+      "rln_model": [
+        "Order$mto"
+      ],
+      "fields": [
+        {
+          "name": "ID",
+          "type": "uint64",
+          "annotation": "gorm:\"primaryKey\" json:\"id\"",
+          "curd_flag": "true$false$false$false$false$false",
+          "db_type": "BIGINT PRIMARY KEY"
+        },
+        {
+          "name": "OrderID",
+          "type": "*uint64",
+          "annotation": "gorm:\"not null\" json:\"order_id\"",
+          "curd_flag": "true$true$true$false$true$false",
+          "db_type": "BIGINT REFERENCES orders(id)"
+        },
+        {
+          "name": "ProductID",
+          "type": "*uint64",
+          "annotation": "gorm:\"not null\" json:\"product_id\"",
+          "curd_flag": "true$true$true$false$true$false",
+          "db_type": "BIGINT"
+        },
+        {
+          "name": "SKU",
+          "type": "string",
+          "annotation": "gorm:\"not null\" json:\"sku\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "TEXT NOT NULL"
+        },
+        {
+          "name": "NameSnapshot",
+          "type": "string",
+          "annotation": "gorm:\"not null\" json:\"name_snapshot\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "TEXT NOT NULL"
+        },
+        {
+          "name": "Quantity",
+          "type": "int",
+          "annotation": "gorm:\"not null\" json:\"quantity\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "INTEGER NOT NULL"
+        },
+        {
+          "name": "UnitPrice",
+          "type": "float64",
+          "annotation": "gorm:\"not null\" json:\"unit_price\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "NUMERIC(18,2) NOT NULL"
+        },
+        {
+          "name": "TaxAmount",
+          "type": "float64",
+          "annotation": "gorm:\"not null\" json:\"tax_amount\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "NUMERIC(18,2) NOT NULL"
+        },
+        {
+          "name": "DiscountAmount",
+          "type": "float64",
+          "annotation": "gorm:\"not null\" json:\"discount_amount\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "NUMERIC(18,2) NOT NULL"
+        },
+        {
+          "name": "TotalAmount",
+          "type": "float64",
+          "annotation": "gorm:\"not null\" json:\"total_amount\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "NUMERIC(18,2) NOT NULL"
+        }
+      ]
+    },
+    {
+      "name": "Payment",
+      "snow_flake": true,
+      "search_fields": [
+        "order_id",
+        "provider",
+        "status"
+      ],
+      "get_one_fields": [
+        "provider_payment_id"
+      ],
+      "rln_model": [
+        "Order$mto",
+        "Refund$otm"
+      ],
+      "fields": [
+        {
+          "name": "ID",
+          "type": "uint64",
+          "annotation": "gorm:\"primaryKey\" json:\"id\"",
+          "curd_flag": "true$false$false$false$false$false",
+          "db_type": "BIGINT PRIMARY KEY"
+        },
+        {
+          "name": "OrderID",
+          "type": "*uint64",
+          "annotation": "gorm:\"not null\" json:\"order_id\"",
+          "curd_flag": "true$true$false$false$true$false",
+          "db_type": "BIGINT REFERENCES orders(id)"
+        },
+        {
+          "name": "Provider",
+          "type": "string",
+          "annotation": "gorm:\"not null\" json:\"provider\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "TEXT NOT NULL"
+        },
+        {
+          "name": "ProviderPaymentID",
+          "type": "string",
+          "annotation": "gorm:\"not null;unique\" json:\"provider_payment_id\"",
+          "curd_flag": "true$true$false$false$true$false",
+          "db_type": "TEXT NOT NULL UNIQUE"
+        },
+        {
+          "name": "Amount",
+          "type": "float64",
+          "annotation": "gorm:\"not null\" json:\"amount\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "NUMERIC(18,2) NOT NULL"
+        },
+        {
+          "name": "Status",
+          "type": "string",
+          "annotation": "gorm:\"not null\" json:\"status\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "TEXT NOT NULL"
+        }
+      ]
+    },
+    {
+      "name": "Refund",
+      "snow_flake": true,
+      "search_fields": [
+        "order_id",
+        "status"
+      ],
+      "get_one_fields": [],
+      "rln_model": [
+        "Order$mto",
+        "Payment$mto"
+      ],
+      "fields": [
+        {
+          "name": "ID",
+          "type": "uint64",
+          "annotation": "gorm:\"primaryKey\" json:\"id\"",
+          "curd_flag": "true$false$false$false$false$false",
+          "db_type": "BIGINT PRIMARY KEY"
+        },
+        {
+          "name": "OrderID",
+          "type": "*uint64",
+          "annotation": "gorm:\"not null\" json:\"order_id\"",
+          "curd_flag": "true$true$false$false$true$false",
+          "db_type": "BIGINT REFERENCES orders(id)"
+        },
+        {
+          "name": "PaymentID",
+          "type": "*uint64",
+          "annotation": "gorm:\"not null\" json:\"payment_id\"",
+          "curd_flag": "true$true$true$false$true$false",
+          "db_type": "BIGINT REFERENCES payments(id)"
+        },
+        {
+          "name": "Amount",
+          "type": "float64",
+          "annotation": "gorm:\"not null\" json:\"amount\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "NUMERIC(18,2) NOT NULL"
+        },
+        {
+          "name": "Reason",
+          "type": "string",
+          "annotation": "gorm:\"not null\" json:\"reason\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "TEXT NOT NULL"
+        },
+        {
+          "name": "Status",
+          "type": "string",
+          "annotation": "gorm:\"not null\" json:\"status\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "TEXT NOT NULL"
+        }
+      ]
+    },
+    {
+      "name": "Shipment",
+      "snow_flake": true,
+      "search_fields": [
+        "order_id",
+        "tracking_number",
+        "status"
+      ],
+      "get_one_fields": [
+        "tracking_number"
+      ],
+      "rln_model": [
+        "Order$mto"
+      ],
+      "fields": [
+        {
+          "name": "ID",
+          "type": "uint64",
+          "annotation": "gorm:\"primaryKey\" json:\"id\"",
+          "curd_flag": "true$false$false$false$false$false",
+          "db_type": "BIGINT PRIMARY KEY"
+        },
+        {
+          "name": "OrderID",
+          "type": "*uint64",
+          "annotation": "gorm:\"not null\" json:\"order_id\"",
+          "curd_flag": "true$true$false$false$true$false",
+          "db_type": "BIGINT REFERENCES orders(id)"
+        },
+        {
+          "name": "WarehouseID",
+          "type": "*uint64",
+          "annotation": "gorm:\"not null\" json:\"warehouse_id\"",
+          "curd_flag": "true$true$false$false$true$false",
+          "db_type": "BIGINT"
+        },
+        {
+          "name": "Carrier",
+          "type": "string",
+          "annotation": "gorm:\"not null\" json:\"carrier\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "TEXT NOT NULL"
+        },
+        {
+          "name": "TrackingNumber",
+          "type": "string",
+          "annotation": "gorm:\"not null;unique\" json:\"tracking_number\"",
+          "curd_flag": "true$true$false$false$true$false",
+          "db_type": "TEXT NOT NULL UNIQUE"
+        },
+        {
+          "name": "Status",
+          "type": "string",
+          "annotation": "gorm:\"not null\" json:\"status\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "TEXT NOT NULL"
+        }
+      ]
+    }
+  ]
+}

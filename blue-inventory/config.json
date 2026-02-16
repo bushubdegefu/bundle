@@ -1,0 +1,205 @@
+{
+  "project_name": "github.com/bushubdegefu/blue-bundle",
+  "app_name": "blue-inventory",
+  "models": [
+    {
+      "name": "Warehouse",
+      "snow_flake": true,
+      "search_fields": [
+        "name",
+        "location"
+      ],
+      "get_one_fields": [
+        "name"
+      ],
+      "rln_model": [
+        "Stock$otm"
+      ],
+      "fields": [
+        {
+          "name": "ID",
+          "type": "uint64",
+          "annotation": "gorm:\"primaryKey\" json:\"id\"",
+          "curd_flag": "true$false$false$false$false$false",
+          "db_type": "BIGINT PRIMARY KEY"
+        },
+        {
+          "name": "Name",
+          "type": "string",
+          "annotation": "gorm:\"not null;unique\" json:\"name\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "TEXT NOT NULL UNIQUE"
+        },
+        {
+          "name": "Location",
+          "type": "string",
+          "annotation": "gorm:\"not null\" json:\"location\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "TEXT NOT NULL"
+        }
+      ]
+    },
+    {
+      "name": "Product",
+      "snow_flake": true,
+      "search_fields": [
+        "sku",
+        "name"
+      ],
+      "get_one_fields": [
+        "sku"
+      ],
+      "rln_model": [
+        "Stock$otm"
+      ],
+      "fields": [
+        {
+          "name": "ID",
+          "type": "uint64",
+          "annotation": "gorm:\"primaryKey\" json:\"id\"",
+          "curd_flag": "true$false$false$false$false$false",
+          "db_type": "BIGINT PRIMARY KEY"
+        },
+        {
+          "name": "SKU",
+          "type": "string",
+          "annotation": "gorm:\"not null;unique\" json:\"sku\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "TEXT NOT NULL UNIQUE"
+        },
+        {
+          "name": "Name",
+          "type": "string",
+          "annotation": "gorm:\"not null\" json:\"name\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "TEXT NOT NULL"
+        },
+        {
+          "name": "Description",
+          "type": "string",
+          "annotation": "json:\"description\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "TEXT"
+        },
+        {
+          "name": "SafetyStock",
+          "type": "*uint64",
+          "annotation": "json:\"safety_stock\"",
+          "curd_flag": "true$true$true$false$false$false",
+          "db_type": "BIGINT PRIMARY KEY"
+        },
+        {
+          "name": "Active",
+          "type": "bool",
+          "annotation": "gorm:\"default:true\" json:\"active\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "BOOLEAN DEFAULT TRUE"
+        }
+      ]
+    },
+    {
+      "name": "Stock",
+      "snow_flake": true,
+      "search_fields": [],
+      "get_one_fields": [],
+      "rln_model": [
+        "Product$mto",
+        "Warehouse$mto",
+        "StockMovement$otm"
+      ],
+      "fields": [
+        {
+          "name": "ID",
+          "type": "uint64",
+          "annotation": "gorm:\"primaryKey\" json:\"id\"",
+          "curd_flag": "true$false$false$false$false$false",
+          "db_type": "BIGINT PRIMARY KEY"
+        },
+        {
+          "name": "ProductID",
+          "type": "*uint64",
+          "annotation": "gorm:\"not null\" json:\"product_id\"",
+          "curd_flag": "true$true$false$false$true$false",
+          "db_type": "BIGINT REFERENCES products(id)"
+        },
+        {
+          "name": "WarehouseID",
+          "type": "*uint64",
+          "annotation": "gorm:\"not null\" json:\"warehouse_id\"",
+          "curd_flag": "true$true$false$false$true$false",
+          "db_type": "BIGINT REFERENCES warehouses(id)"
+        },
+        {
+          "name": "AvailableQuantity",
+          "type": "int64",
+          "annotation": "gorm:\"not null;default:0\" json:\"available_quantity\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "BIGINT NOT NULL DEFAULT 0"
+        },
+        {
+          "name": "ReservedQuantity",
+          "type": "int64",
+          "annotation": "gorm:\"not null;default:0\" json:\"reserved_quantity\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "BIGINT NOT NULL DEFAULT 0"
+        }
+      ]
+    },
+    {
+      "name": "StockMovement",
+      "snow_flake": true,
+      "search_fields": [
+        "reference_type",
+        "reference_id"
+      ],
+      "get_one_fields": [],
+      "rln_model": [
+        "Stock$mto"
+      ],
+      "fields": [
+        {
+          "name": "ID",
+          "type": "uint64",
+          "annotation": "gorm:\"primaryKey\" json:\"id\"",
+          "curd_flag": "true$false$false$false$false$false",
+          "db_type": "BIGINT PRIMARY KEY"
+        },
+        {
+          "name": "StockID",
+          "type": "*uint64",
+          "annotation": "gorm:\"not null\" json:\"stock_id\"",
+          "curd_flag": "true$true$false$false$true$false",
+          "db_type": "BIGINT REFERENCES stocks(id)"
+        },
+        {
+          "name": "ReferenceID",
+          "type": "*uint64",
+          "annotation": "json:\"reference_id\"",
+          "curd_flag": "true$true$false$false$true$false",
+          "db_type": "BIGINT"
+        },
+        {
+          "name": "MovementType",
+          "type": "string",
+          "annotation": "gorm:\"not null\" json:\"movement_type\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "TEXT NOT NULL"
+        },
+        {
+          "name": "Quantity",
+          "type": "int64",
+          "annotation": "gorm:\"not null\" json:\"quantity\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "BIGINT NOT NULL"
+        },
+        {
+          "name": "ReferenceType",
+          "type": "string",
+          "annotation": "json:\"reference_type\"",
+          "curd_flag": "true$true$true$true$false$false",
+          "db_type": "TEXT"
+        }
+      ]
+    }
+  ]
+}

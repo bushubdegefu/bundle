@@ -1,0 +1,14 @@
+{
+  "project_name": "github.com/bushubdegefu/blue-bundle",
+  "app_names": [
+    "blue-admin",
+    "blue-erp",
+    "blue-inventory",
+    "blue-oms"
+  ],
+  "current_app_name": "blue-admin",
+  "back_tick": "`",
+  "auth_app_name": "blue-admin",
+  "auth_app_type": "sso",
+  "models": null
+}
